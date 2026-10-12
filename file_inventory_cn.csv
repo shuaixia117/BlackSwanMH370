@@ -1,6 +1,7 @@
 ﻿路径,类别,说明
 .gitignore,根目录,Git 忽略规则
-README.md,根目录,语言入口（链接到中文与英文说明）
+METHODS_cn.md,根目录,方法与模型说明（中文）
+METHODS_en.md,根目录,方法与模型说明（英文）
 README_cn.md,根目录,项目说明（中文）
 README_en.md,根目录,项目说明（英文）
 data/factors/french/Asia_Pacific_FF3_daily_decimal.csv,数据,Kenneth French Asia Pacific 区域 FF3 日度因子（小数）

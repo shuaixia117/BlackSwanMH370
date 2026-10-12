@@ -1,6 +1,7 @@
 path,category,description
 .gitignore,root,Git ignore rules
-README.md,root,Language selector linking to the Chinese and English READMEs
+METHODS_cn.md,root,Methods and models (Chinese)
+METHODS_en.md,root,Methods and models (English)
 README_cn.md,root,Project description (Chinese)
 README_en.md,root,Project description (English)
 data/factors/french/Asia_Pacific_FF3_daily_decimal.csv,data,Kenneth French Asia Pacific FF3 daily factors (decimal)
