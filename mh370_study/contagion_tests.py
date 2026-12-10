@@ -129,7 +129,7 @@ class DccFdrEngine:
         """返回 (ρ 路径, a, b, se_a, se_b, a+b, se_{a+b})；QMLE 标准误不含第一阶段不确定性。
         Returns (ρ path, a, b, se_a, se_b, a+b, se_{a+b}); QMLE SEs exclude first-stage uncertainty.
         """
-        df = pd.concat([x, y], axis=1).dropna()
+        df = pd.concat([x, y], axis=1, sort=True).dropna()
         if len(df) < 100:
             raise ValueError("DCC pair has fewer than 100 synchronized residual observations.")
         z, z_fit = self._standardize_with_fit_sample(df.to_numpy(dtype=float), fit_slice)
@@ -159,7 +159,7 @@ class DccFdrEngine:
     def block_bootstrap_se(self, x: pd.Series, y: pd.Series, fit_slice: slice | None = None) -> tuple[float, float, float]:
         """移动块自助法标准误（默认关闭）/ Moving-block bootstrap SEs (off by default)."""
         nan3 = (float("nan"),) * 3
-        z_raw = pd.concat([x, y], axis=1).dropna().to_numpy(dtype=float)
+        z_raw = pd.concat([x, y], axis=1, sort=True).dropna().to_numpy(dtype=float)
         if len(z_raw) < 100 or self.config.bootstrap_se_reps <= 0:
             return nan3
         _z, z_fit = self._standardize_with_fit_sample(z_raw, fit_slice)

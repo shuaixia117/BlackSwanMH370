@@ -34,9 +34,37 @@ _ASIA = {"China", "Hong Kong", "Japan", "South Korea", "Malaysia", "Thailand", "
 Z_80_POWER = float(stats.norm.ppf(0.975) + stats.norm.ppf(0.80))
 
 
+# 上市地（交易所）→ 宽口径区域，决定交易日历与收盘时间
+# Listing exchange → broad region; determines the trading calendar and closing time
+EXCHANGE_REGION = {
+    "NYSE": "Americas", "NASDAQ": "Americas", "NYSE ADR": "Americas", "NASDAQ ADR": "Americas", "Toronto Stock Exchange": "Americas",
+    "Hong Kong Stock Exchange": "Asia", "Shanghai Stock Exchange": "Asia", "Tokyo Stock Exchange": "Asia", "Korea Exchange": "Asia",
+    "Bursa Malaysia": "Asia", "Singapore Exchange": "Asia", "Stock Exchange of Thailand": "Asia",
+    "Australian Securities Exchange": "Oceania", "NZX": "Oceania",
+    "XETRA": "Europe", "Euronext Paris": "Europe", "London Stock Exchange": "Europe", "SIX Swiss Exchange": "Europe",
+    "Oslo Bors": "Europe", "Vienna Stock Exchange": "Europe", "Bolsa de Madrid": "Europe", "Borsa Istanbul": "Europe",
+}
+
+
+def market_region_of(exchange: object, country: object = None) -> str:
+    """按上市地确定区域（用于资产对齐与覆盖图）；交易所未登记时退回注册国家。
+    Region of the listing market (used for pair alignment and the coverage figure); falls back to the
+    country of domicile when the exchange is not listed.
+    """
+    ex = str(exchange) if exchange is not None else ""
+    if ex in EXCHANGE_REGION:
+        return EXCHANGE_REGION[ex]
+    if "ADR" in ex:
+        return "Americas"
+    return region_of(country)
+
+
 def region_of(country: object) -> str:
-    """宽口径区域：Americas / Oceania / Asia / Europe（其余国家含土耳其归入 Europe）。
-    Broad region: Americas / Oceania / Asia / Europe (all others, incl. Turkey, map to Europe).
+    """按注册国家的宽口径区域：Americas / Oceania / Asia / Europe（其余国家含土耳其归入 Europe）。
+    用于机制回归的区域固定效应（经济暴露）；交易日历相关的用途请用 market_region_of。
+    Broad region by country of domicile: Americas / Oceania / Asia / Europe (all others, incl. Turkey,
+    map to Europe). Used for the region fixed effects of the mechanism regressions (economic exposure);
+    use market_region_of for anything that depends on the trading calendar.
     """
     c = str(country)
     if c in _AMERICAS:

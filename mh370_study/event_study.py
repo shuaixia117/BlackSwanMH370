@@ -97,7 +97,7 @@ class EventStudyEngine:
             if name not in market_returns.columns:
                 raise ValueError(f"Benchmark {name} not found for {ticker}")
             market = market_returns[name].dropna()
-        return pd.concat([asset.rename("a"), market.rename("m")], axis=1).dropna(), str(name)
+        return pd.concat([asset.rename("a"), market.rename("m")], axis=1, sort=True).dropna(), str(name)
 
     @staticmethod
     def _check_bounds(center: int, n: int, windows) -> None:
@@ -131,7 +131,7 @@ class EventStudyEngine:
         series = [self.est_std_residuals_[str(t)] for t in tickers if str(t) in self.est_std_residuals_]
         if len(series) < 2:
             return float("nan")
-        corr = pd.concat(series, axis=1).corr()
+        corr = pd.concat(series, axis=1, sort=True).corr()
         if corr.shape[0] < 2:
             return float("nan")
         off = corr.to_numpy()[~np.eye(corr.shape[0], dtype=bool)]
@@ -244,12 +244,15 @@ class EventStudyEngine:
         return out
 
     # ------------------------------------------------ 聚合推断 / aggregate inference
-    def cross_sectional_inference(self, event_results: pd.DataFrame, estimation_window_length: int) -> pd.DataFrame:
+    def cross_sectional_inference(self, event_results: pd.DataFrame, estimation_window_length: int, n_params: int = 2) -> pd.DataFrame:
         """表 4-1：Plain-CS、Patell (1976)、BMP (1991)、ADJ-BMP (Kolari & Pynnönen 2010)。
         Table 4-1: plain CS, Patell (1976), BMP (1991) and ADJ-BMP (Kolari & Pynnönen 2010).
 
         SE_CAR_plain = sd(CAR)/√N；SE_CAR_KP = SE_CAR_plain × KP 膨胀因子（CAR 尺度，用于 MDE）。
         SE_CAR_plain = sd(CAR)/√N; SE_CAR_KP = SE_CAR_plain × KP inflation factor (CAR scale, used for MDE).
+        Patell 分母用 (L−p)/(L−p−2)，p 为正常收益模型的参数个数（市场模型 p=2，FF3 p=4，FF5 p=6）。
+        The Patell denominator uses (L−p)/(L−p−2), p being the number of normal-return parameters
+        (market model p=2, FF3 p=4, FF5 p=6).
         """
         nan = float("nan")
         keys = ["Plain_CS_t", "Plain_CS_p", "BMP_t", "BMP_p", "ADJ_BMP_t", "ADJ_BMP_p", "Patell_z", "Patell_p", "Rbar_Estimation_Residual_Correlation", "SE_CAR_plain", "SE_CAR_KP"]
@@ -277,7 +280,8 @@ class EventStudyEngine:
             if len(scars) >= 3:
                 mean_scar, sd_scar = float(scars.mean()), float(scars.std(ddof=1))
                 l_values = valid.dropna(subset=["SCAR"])["L_est"].to_numpy(dtype=float) if "L_est" in valid.columns else np.full(len(scars), estimation_window_length)
-                patell_den = np.sqrt(np.nansum((l_values - 2.0) / (l_values - 4.0)))
+                dof = l_values - float(n_params)
+                patell_den = np.sqrt(np.nansum(dof / (dof - 2.0)))
                 patell_z = float(scars.sum() / patell_den) if patell_den > 0 else nan
                 patell_p = float(2 * stats.norm.sf(abs(patell_z))) if not np.isnan(patell_z) else nan
                 bmp_t = mean_scar / (sd_scar / np.sqrt(len(scars))) if sd_scar > 0 else nan

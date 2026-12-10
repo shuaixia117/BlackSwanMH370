@@ -73,7 +73,8 @@ class GarchVarEngine:
 
     @staticmethod
     def _display_dist(dist: str) -> str:
-        return {"normal": "Normal", "studentst": "studentst", "skewt": "skewt"}.get(dist.lower(), dist)
+        # 统一用配置中的分布代码 / use the configuration's distribution codes throughout
+        return {"normal": "normal", "studentst": "studentst", "skewt": "skewt"}.get(dist.lower(), dist)
 
     # ------------------------------------------------------ 回测 / backtests
     @staticmethod
@@ -409,5 +410,5 @@ class GarchVarEngine:
                     table_b.append({"Ticker": ticker, "VaR_Level": level, "OOS_T": np.nan, "Failures": np.nan, "Expected_Failures": np.nan, "Kupiec_p": np.nan, "Christoffersen_cc_p": np.nan, "Model_Status": "RISK_MODEL_FAILED"})
         self.convergence_diagnostics_ = pd.DataFrame(conv)
         self.oos_refit_diagnostics_ = pd.DataFrame(refit_all)
-        panel = pd.concat(resid.values(), axis=1) if resid else pd.DataFrame()
+        panel = pd.concat(resid.values(), axis=1, sort=True) if resid else pd.DataFrame()
         return pd.DataFrame(table_a), pd.DataFrame(table_b), panel

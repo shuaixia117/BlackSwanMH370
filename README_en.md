@@ -22,10 +22,10 @@ The sample runs from 2012-01-03 to 2016-12-30. The MH17 crash of 2014-07-17, a s
   - Size: 51 large and 24 mid/small firms.
 - **Local benchmarks**: 17 indices; each firm is paired with the index of its listing market.
 - **Factor data**:
-  - Kenneth French regional FF3/FF5 daily factors (North America, Europe, Japan, Asia-Pacific, Developed);
-  - JKP country theme factors (China, Malaysia, South Korea, Turkey, Thailand), with the five single-theme files (mkt/size/value/profitability/investment) and the merged FF3/FF5 files;
+  - Kenneth French regional FF3/FF5 daily factors (North America, Europe, Japan, Asia-Pacific; the Developed files are included for reference but not used);
+  - JKP country theme factors (China, Malaysia, South Korea, Turkey, Thailand): the merged FF3/FF5 files are used, and the five single-theme files (mkt/size/value/profitability/investment) they are built from are included for reference;
   - Daily USD per local-currency exchange rates.
-- **Price source**: Yahoo Finance adjusted closes.
+- **Price source**: Yahoo Finance adjusted closes. Only the cleaned analysis files are included; the raw downloads are not.
 
 ## 3. Framework and Methods
 
@@ -45,8 +45,8 @@ Formulas, parameters and test details for every model are given in [METHODS_en.m
 
 - **Calendar placebo**: pseudo-event windows may not overlap the true event window or cover MH17 ± 5 days.
 - **ADJ-BMP**: corrects for cross-sectional correlation using the mean pairwise correlation r̄ of estimation-window residuals. MDEs use the Kolari-Pynnönen-inflated cross-sectional standard error on the CAR scale.
-- **Asset alignment**: pairs within the same region use contemporaneous returns; cross-region pairs use two-day overlapping returns to soften closing-time differences.
-- **Multi-factor models**: FX rates are forward-filled onto stock trading days, and the SCAR includes the prediction-error term. Emerging markets use JKP country factors rather than developed-market proxies.
+- **Asset alignment**: pairs within the same region of listing (ADRs count as Americas) use contemporaneous returns; cross-region pairs use two-day overlapping returns to soften closing-time differences.
+- **Multi-factor models**: FX rates are forward-filled onto stock trading days, and the SCAR includes the prediction-error term. Factor regions follow the listing exchange, as the benchmarks do (Hong Kong-listed H-shares use the French Asia Pacific factors); emerging-market listings use JKP country factors rather than developed-market proxies.
 - **Power verdicts**: significance of the observed effect is checked first; only then is an informative null distinguished from low power.
 - **Random seed**: 3702014 throughout, with independent random streams for each test.
 
@@ -65,7 +65,7 @@ Daily returns are fat-tailed (median kurtosis 7.3), and 58 of 75 firms reject no
 - The 120-day post-event CAR is −5.94%, also insignificant under ADJ-BMP (p=0.156); this window spans MH17 and is for reference only.
 - Firm-level FDR rejections are zero in every window.
 - The exposure-gradient slope is 0.007 (p=0.73); size contrasts and channel effects are insignificant.
-- Alternative estimation windows give long-window CARs of −3.0% and −2.7%, the same direction as the main result.
+- With the alternative estimation windows, the CAR over the extended window [−5,+40] is −3.0% and −2.7% (Table 4-3), the same direction as the main result; these are over a longer window than [−5,+30], so they are not directly comparable with −2.37%.
 - FF3/FF5 USD excess-return models give long-window CAARs of −2.08% and −1.55% (ADJ-BMP p=0.31 and 0.45) with zero FDR rejections, so the conclusion does not depend on the normal-return model.
 
 ### Ch.5 Contagion

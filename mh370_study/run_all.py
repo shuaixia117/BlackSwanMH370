@@ -30,7 +30,7 @@ from .garch_var import GarchVarConfig, GarchVarEngine
 from .headline_summary import build_headline
 from .power_mde import build_power_table
 from .robustness import RobustnessConfig, RobustnessEngine
-from .stats_utils import region_of
+from .stats_utils import market_region_of
 
 # 第 5 章 19 个核心资产对 / The 19 core pairs of Chapter 5
 CORE_PAIRS = [
@@ -115,10 +115,12 @@ def load_pairing(path: Path) -> dict[str, str]:
 
 
 def alignment_for_pair(char_df: pd.DataFrame):
-    """同区域 → 同步收益；跨区域 → overlap2 / Same region → contemporaneous; cross-region → overlap2."""
+    """同一上市地区域 → 同步收益；跨区域 → overlap2（按交易所而非注册国家，ADR 归美洲）。
+    Same listing-market region → contemporaneous; cross-region → overlap2 (by exchange, not domicile; ADRs are Americas).
+    """
     region = {}
     if char_df is not None and not char_df.empty and {"Ticker", "country_or_region"}.issubset(char_df.columns):
-        region = {str(r["Ticker"]): region_of(r["country_or_region"]) for _, r in char_df.iterrows()}
+        region = {str(r["Ticker"]): market_region_of(r.get("exchange"), r["country_or_region"]) for _, r in char_df.iterrows()}
 
     def choose(left: str, right: str) -> str:
         lr, rr = region.get(left), region.get(right)
@@ -280,7 +282,7 @@ class Study:
             "python": sys.version, "platform": platform.platform(),
             "packages": {p: version(p) for p in ("numpy", "pandas", "scipy", "statsmodels", "arch", "matplotlib")},
             "event_date": cfg.event_date, "confounding_dates": list(conf), "random_seed": cfg.random_seed,
-            "timings_seconds": self.timings, "elapsed_seconds": round(time.time() - start, 1), "command": " ".join(sys.argv),
+            "timings_seconds": self.timings, "elapsed_seconds": round(time.time() - start, 1), "command": " ".join(getattr(sys, "orig_argv", sys.argv)),
         }
         (self.out / "logs" / "run_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"全部完成 / Done in {manifest['elapsed_seconds']}s → {self.out}")

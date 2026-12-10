@@ -20,7 +20,7 @@ from scipy import stats
 from statsmodels.stats.diagnostic import het_arch
 
 PRICE_COLUMNS = ("adjusted_close", "adj_close", "Adj Close", "close", "Close")
-META_COLS = ("industry_group", "exposure_group", "company_size_group", "country_or_region", "currency", "benchmark_ticker")
+META_COLS = ("industry_group", "exposure_group", "company_size_group", "country_or_region", "exchange", "currency", "benchmark_ticker")
 
 
 @dataclass(frozen=True)
@@ -166,7 +166,7 @@ class DataAligner:
                 right = right.shift(1)
         elif mode != "contemporaneous":
             raise ValueError(f"unknown alignment mode: {mode}")
-        return pd.concat([left, right], axis=1, keys=["left", "right"]).dropna()
+        return pd.concat([left, right], axis=1, keys=["left", "right"], sort=True).dropna()
 
     def coverage_diagnostics(self, returns_frame: pd.DataFrame, event_date, estimation_window: tuple[int, int], char_df: pd.DataFrame | None = None) -> pd.DataFrame:
         """表 3-1：逐资产样本覆盖诊断 / Table 3-1: per-asset sample coverage diagnostics."""

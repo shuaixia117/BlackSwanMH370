@@ -17,7 +17,7 @@ where $P_t$ is the adjusted close. Assets are outer-joined by date with no globa
 **Firm–benchmark alignment.** Each firm is aligned only with the benchmark index of its listing market, on the two series' common trading days. The event centre, estimation window and test windows are all counted in trading days on this pairwise calendar.
 
 **Asset-pair alignment.** Pairs are handled in one of two ways:
-- Pairs within the same broad region (Americas, Asia, Europe, Oceania) use contemporaneous returns.
+- Pairs within the same broad region (Americas, Asia, Europe, Oceania) use contemporaneous returns. The region is that of the listing exchange, since what matters is the trading calendar and closing time: ADRs count as Americas whatever the firm's domicile.
 - Cross-region pairs use two-day overlapping returns $r_t + r_{t-1}$ (`overlap2`), to soften the bias from non-synchronous closing times.
 
 **Descriptive statistics.** The tables report the mean, standard deviation, skewness, kurtosis (not excess) and Engle (1982) ARCH-LM p-values at 1 and 5 lags, computed on demeaned returns.
@@ -87,7 +87,7 @@ Let $N$ be the number of valid firms, $\overline{CAR}$ and $s_{CAR}$ the cross-s
 | Test | Statistic | Reference distribution |
 |---|---|---|
 | Plain-CS | $t = \overline{CAR}\,/\,(s_{CAR}/\sqrt N)$ | $t_{N-1}$ |
-| Patell (1976) | $z = \sum_i SCAR_i\,/\,\sqrt{\sum_i (L_i-2)/(L_i-4)}$ | $N(0,1)$ |
+| Patell (1976) | $z = \sum_i SCAR_i\,/\,\sqrt{\sum_i (L_i-p)/(L_i-p-2)}$, $p = 2$ for the market model | $N(0,1)$ |
 | BMP (1991) | $t = \overline{SCAR}\,/\,(s_{SCAR}/\sqrt N)$ | $t_{N-1}$ |
 | ADJ-BMP (Kolari & Pynnönen 2010) | $t_{adj} = t_{BMP}\sqrt{\dfrac{1-\bar r}{1+(N-1)\bar r}}$ | $t_{N-1}$ |
 
@@ -109,7 +109,7 @@ $$CAR_i = a + b\cdot \text{ExposureRank}_i + \sum_k c_k\,\text{Channel}_{ik} + d
 
 - Exposure rank: direct = 3, Asia-Pacific airline = 2, regional airline = 1, global airline = 0. Non-airline channels are coded 0, so $b$ identifies the exposure gradient within airlines.
 - Channel dummies: airport, tourism/hotel and insurance/finance (baseline: airlines).
-- Region fixed effects: Asia, Europe and Oceania (baseline: Americas).
+- Region fixed effects: Asia, Europe and Oceania (baseline: Americas), by country of domicile, since they capture economic exposure rather than trading hours (so an ADR such as Trip.com counts as Asia here, but as Americas for pair alignment).
 
 Table 6-4 uses $\log AVR_{60}$ (the confirmatory volatility window) as the dependent variable and adds a size × exposure interaction.
 
@@ -123,7 +123,7 @@ The alternative estimation windows are $[e-100, e-20]$ and $[e-150, e-10]$, with
 
 ## 3. Multi-factor Normal-Return Models (Table 4-4, `factor_models.py`)
 
-**USD excess returns.** Local prices are multiplied by the USD-per-local-currency rate to obtain USD prices. FX rates are carried backward onto stock trading days, looking back at most 4 calendar days. USD log returns are then computed and the US risk-free rate RF is subtracted: $y_{it} = r^{USD}_{it} - RF_t$.
+**USD excess returns.** Local prices are multiplied by the USD-per-local-currency rate to obtain USD prices. FX rates are forward-filled onto stock trading days: each trading day uses the latest available rate on or before that date, at most 4 calendar days old. USD log returns are then computed and the US risk-free rate RF is subtracted: $y_{it} = r^{USD}_{it} - RF_t$.
 
 **Specifications.**
 
@@ -132,9 +132,11 @@ $$\text{FF3:}\quad y_{it} = a_i + b_i\,MKT_t + s_i\,SMB_t + h_i\,HML_t + \vareps
 $$\text{FF5:}\quad \text{FF3 plus } RMW_t \text{ and } CMA_t.$$
 
 **Factor sources.**
+Factors are assigned by listing exchange, the same rule as the benchmark pairing:
 - US, Canadian and ADR listings use the Kenneth French North America factors.
-- Europe, Japan and developed Asia-Pacific markets (Australia, Hong Kong, Singapore, New Zealand) use the matching French regional factors.
-- China, Malaysia, South Korea, Turkey and Thailand use JKP country theme factors (value-weighted), with no developed-market proxy.
+- European, Japanese and developed Asia-Pacific listings (Australia, Hong Kong, Singapore, New Zealand) use the matching French regional factors. Hong Kong-listed Chinese firms (H-shares) therefore use the Asia Pacific factors.
+- Listings in Shanghai, Malaysia, South Korea, Istanbul and Thailand use JKP country theme factors (value-weighted), with no developed-market proxy.
+- The French Developed files and the JKP single-theme files (`*_daily_vw_cap.csv`) are included in `data/` for reference but are not used by the code; the JKP FF3/FF5 files are built from the single-theme files.
 
 **Estimation and testing.**
 - The estimation window is the same as for the market model, counted on the merged stock–factor calendar, and at least 120 observations are required.
@@ -145,7 +147,7 @@ $$\operatorname{Var}(CAR_i) = \hat\sigma_i^2\left(L_W + \iota' X_W (X'X)^{-1} X_
 
   where $X$ is the estimation-window design matrix (with a constant), $X_W$ the test-window design matrix and $\iota$ a vector of ones.
 - Firm-level p-values are two-sided normal p-values, with BH-FDR applied within each model × window family.
-- Aggregate tests are the same as in Section 2.5, with $\bar r$ taken from the multi-factor estimation-window residuals.
+- Aggregate tests are the same as in Section 2.5, with $\bar r$ taken from the multi-factor estimation-window residuals and the Patell degrees of freedom using $p = k + 1$ parameters (4 for FF3, 6 for FF5).
 
 ---
 

@@ -22,9 +22,10 @@ from .data_alignment import DataAligner  # noqa: E402
 from .config import EVENT_DATE, MH17_DATE  # noqa: E402
 from .contagion_tests import DccConfig, DccFdrEngine  # noqa: E402
 from .garch_var import GarchVarEngine  # noqa: E402
+from .stats_utils import market_region_of  # noqa: E402
 
-AP = {"Australia", "China", "Hong Kong", "Japan", "Malaysia", "New Zealand", "Singapore", "South Korea", "Thailand"}
-EU = {"Austria", "France", "Germany", "Germany/United Kingdom", "Ireland", "Norway", "Spain", "Switzerland", "Turkey", "United Kingdom"}
+# 上市地区域 → 图中三大市场 / listing-market region → the figure's three macro regions
+MACRO = {"Asia": "1_Asia-Pacific", "Oceania": "1_Asia-Pacific", "Europe": "2_Europe", "Americas": "3_North America"}
 
 
 def coverage_heatmap(companies_dir: Path, out_png: Path) -> None:
@@ -32,15 +33,12 @@ def coverage_heatmap(companies_dir: Path, out_png: Path) -> None:
     Figure 3-1: firm × trading-day availability heatmap illustrating non-synchronous trading.
     """
 
-    def macro(region: str) -> str:
-        # 三大市场区域 / three macro regions
-        return "1_Asia-Pacific" if region in AP else ("2_Europe" if region in EU else "3_North America")
-
+    # 按上市地（交易日历）分组，ADR 归北美 / grouped by listing market (trading calendar); ADRs count as North America
     rows = []
     for f in sorted(companies_dir.glob("*.csv")):
-        d = pd.read_csv(f, usecols=["date", "ticker", "country_or_region"], parse_dates=["date"])
-        region = d["country_or_region"].iloc[0]
-        rows.append((macro(region), region, d["ticker"].iloc[0], set(d["date"])))
+        d = pd.read_csv(f, usecols=["date", "ticker", "country_or_region", "exchange"], parse_dates=["date"])
+        exchange = d["exchange"].iloc[0]
+        rows.append((MACRO[market_region_of(exchange, d["country_or_region"].iloc[0])], exchange, d["ticker"].iloc[0], set(d["date"])))
     all_dates = pd.DatetimeIndex(sorted(set().union(*[r[3] for r in rows])))
     pos = {dt: i for i, dt in enumerate(all_dates)}
     rows.sort(key=lambda r: (r[0], r[1], r[2]))
@@ -70,7 +68,7 @@ def coverage_heatmap(companies_dir: Path, out_png: Path) -> None:
             ax.axhline(s - 0.5, color="black", lw=0.8)
     ax.set_yticks([(s + e) / 2 - 0.5 for s, e, _ in blocks])
     ax.set_yticklabels([m.split("_", 1)[1] for _, _, m in blocks], rotation=90, va="center")
-    ax.set_ylabel(f"Firms (grouped by market region, n={len(rows)})")
+    ax.set_ylabel(f"Firms (grouped by listing-market region, n={len(rows)})")
     ax.set_xlabel("Trading calendar (2012-2016)")
     ax.set_title("Data coverage: firm x trading-day availability", pad=12)
     ax.legend(
@@ -116,11 +114,14 @@ def var_boundary(asset_returns: pd.DataFrame, out_png: Path, engine: GarchVarEng
     x = asset_returns[t].dropna().astype(float)
     selected, _c, _r = engine.fit_asset(t, x)
     sigma_in = pd.Series(np.asarray(selected["res"].conditional_volatility, dtype=float) / 100.0, index=x.index)
+    # 样本内 95% 边界：用所选分布的分位数与均值，而非正态 1.645 / in-sample 95% bound from the selected distribution's quantile and mean
+    mu_in = float(selected["res"].params.get("mu", 0.0)) / 100.0
+    q05 = engine._distribution_quantile(selected, 0.05)
     paths, _resid, oos_idx, _ = engine._rolling_oos_forecasts(x, (0.05, 0.01))
     v95, v99 = pd.Series(paths[0.05], index=oos_idx), pd.Series(paths[0.01], index=oos_idx)
     fig, ax = plt.subplots(figsize=(11, 5))
     ax.plot(x.index, x, label=f"{t} log return", linewidth=0.6, color="steelblue", alpha=0.7)
-    ax.plot(x.index, -1.645 * sigma_in, label="In-sample 95% conditional band (GARCH)", linewidth=0.8, color="gray", alpha=0.55)
+    ax.plot(x.index, mu_in + q05 * sigma_in, label=f"In-sample 95% conditional bound (GARCH, {selected['dist']})", linewidth=0.8, color="gray", alpha=0.55)
     ax.plot(v95.index, -v95, label="OOS 95% VaR (GARCH)", linewidth=1.1, color="darkorange")
     ax.plot(v99.index, -v99, label="OOS 99% VaR (GARCH)", linewidth=1.1, color="firebrick", linestyle="--")
     aligned = x.loc[oos_idx]

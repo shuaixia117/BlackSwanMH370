@@ -6,8 +6,8 @@ README_cn.md,根目录,项目说明（中文）
 README_en.md,根目录,项目说明（英文）
 data/factors/french/Asia_Pacific_FF3_daily_decimal.csv,数据,Kenneth French Asia Pacific 区域 FF3 日度因子（小数）
 data/factors/french/Asia_Pacific_FF5_daily_decimal.csv,数据,Kenneth French Asia Pacific 区域 FF5 日度因子（小数）
-data/factors/french/Developed_FF3_daily_decimal.csv,数据,Kenneth French Developed 区域 FF3 日度因子（小数）
-data/factors/french/Developed_FF5_daily_decimal.csv,数据,Kenneth French Developed 区域 FF5 日度因子（小数）
+data/factors/french/Developed_FF3_daily_decimal.csv,数据,Kenneth French Developed 区域 FF3 日度因子（小数）（仅供参考，代码未使用）
+data/factors/french/Developed_FF5_daily_decimal.csv,数据,Kenneth French Developed 区域 FF5 日度因子（小数）（仅供参考，代码未使用）
 data/factors/french/Europe_FF3_daily_decimal.csv,数据,Kenneth French Europe 区域 FF3 日度因子（小数）
 data/factors/french/Europe_FF5_daily_decimal.csv,数据,Kenneth French Europe 区域 FF5 日度因子（小数）
 data/factors/french/Japan_FF3_daily_decimal.csv,数据,Kenneth French Japan 区域 FF3 日度因子（小数）
@@ -16,44 +16,44 @@ data/factors/french/North_America_FF3_daily_decimal.csv,数据,Kenneth French No
 data/factors/french/North_America_FF5_daily_decimal.csv,数据,Kenneth French North America 区域 FF5 日度因子（小数）
 data/factors/jkp/JKP_chn_FF3_daily_decimal.csv,数据,JKP 中国 China FF3 合成因子总表（含 RF）
 data/factors/jkp/JKP_chn_FF5_daily_decimal.csv,数据,JKP 中国 China FF5 合成因子总表（含 RF）
-data/factors/jkp/JKP_chn_investment_daily_vw_cap.csv,数据,JKP 中国 China 投资因子（市值加权）
-data/factors/jkp/JKP_chn_mkt_daily_vw_cap.csv,数据,JKP 中国 China 市场因子（市值加权）
-data/factors/jkp/JKP_chn_profitability_daily_vw_cap.csv,数据,JKP 中国 China 盈利因子（市值加权）
-data/factors/jkp/JKP_chn_size_daily_vw_cap.csv,数据,JKP 中国 China 规模因子（市值加权）
-data/factors/jkp/JKP_chn_value_daily_vw_cap.csv,数据,JKP 中国 China 价值因子（市值加权）
+data/factors/jkp/JKP_chn_investment_daily_vw_cap.csv,数据,JKP 中国 China 投资因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_chn_mkt_daily_vw_cap.csv,数据,JKP 中国 China 市场因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_chn_profitability_daily_vw_cap.csv,数据,JKP 中国 China 盈利因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_chn_size_daily_vw_cap.csv,数据,JKP 中国 China 规模因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_chn_value_daily_vw_cap.csv,数据,JKP 中国 China 价值因子（市值加权）（仅供参考，代码未使用）
 data/factors/jkp/JKP_kor_FF3_daily_decimal.csv,数据,JKP 韩国 South Korea FF3 合成因子总表（含 RF）
 data/factors/jkp/JKP_kor_FF5_daily_decimal.csv,数据,JKP 韩国 South Korea FF5 合成因子总表（含 RF）
-data/factors/jkp/JKP_kor_investment_daily_vw_cap.csv,数据,JKP 韩国 South Korea 投资因子（市值加权）
-data/factors/jkp/JKP_kor_mkt_daily_vw_cap.csv,数据,JKP 韩国 South Korea 市场因子（市值加权）
-data/factors/jkp/JKP_kor_profitability_daily_vw_cap.csv,数据,JKP 韩国 South Korea 盈利因子（市值加权）
-data/factors/jkp/JKP_kor_size_daily_vw_cap.csv,数据,JKP 韩国 South Korea 规模因子（市值加权）
-data/factors/jkp/JKP_kor_value_daily_vw_cap.csv,数据,JKP 韩国 South Korea 价值因子（市值加权）
+data/factors/jkp/JKP_kor_investment_daily_vw_cap.csv,数据,JKP 韩国 South Korea 投资因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_kor_mkt_daily_vw_cap.csv,数据,JKP 韩国 South Korea 市场因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_kor_profitability_daily_vw_cap.csv,数据,JKP 韩国 South Korea 盈利因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_kor_size_daily_vw_cap.csv,数据,JKP 韩国 South Korea 规模因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_kor_value_daily_vw_cap.csv,数据,JKP 韩国 South Korea 价值因子（市值加权）（仅供参考，代码未使用）
 data/factors/jkp/JKP_mys_FF3_daily_decimal.csv,数据,JKP 马来西亚 Malaysia FF3 合成因子总表（含 RF）
 data/factors/jkp/JKP_mys_FF5_daily_decimal.csv,数据,JKP 马来西亚 Malaysia FF5 合成因子总表（含 RF）
-data/factors/jkp/JKP_mys_investment_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 投资因子（市值加权）
-data/factors/jkp/JKP_mys_mkt_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 市场因子（市值加权）
-data/factors/jkp/JKP_mys_profitability_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 盈利因子（市值加权）
-data/factors/jkp/JKP_mys_size_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 规模因子（市值加权）
-data/factors/jkp/JKP_mys_value_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 价值因子（市值加权）
+data/factors/jkp/JKP_mys_investment_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 投资因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_mys_mkt_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 市场因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_mys_profitability_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 盈利因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_mys_size_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 规模因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_mys_value_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 价值因子（市值加权）（仅供参考，代码未使用）
 data/factors/jkp/JKP_tha_FF3_daily_decimal.csv,数据,JKP 泰国 Thailand FF3 合成因子总表（含 RF）
 data/factors/jkp/JKP_tha_FF5_daily_decimal.csv,数据,JKP 泰国 Thailand FF5 合成因子总表（含 RF）
-data/factors/jkp/JKP_tha_investment_daily_vw_cap.csv,数据,JKP 泰国 Thailand 投资因子（市值加权）
-data/factors/jkp/JKP_tha_mkt_daily_vw_cap.csv,数据,JKP 泰国 Thailand 市场因子（市值加权）
-data/factors/jkp/JKP_tha_profitability_daily_vw_cap.csv,数据,JKP 泰国 Thailand 盈利因子（市值加权）
-data/factors/jkp/JKP_tha_size_daily_vw_cap.csv,数据,JKP 泰国 Thailand 规模因子（市值加权）
-data/factors/jkp/JKP_tha_value_daily_vw_cap.csv,数据,JKP 泰国 Thailand 价值因子（市值加权）
+data/factors/jkp/JKP_tha_investment_daily_vw_cap.csv,数据,JKP 泰国 Thailand 投资因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_tha_mkt_daily_vw_cap.csv,数据,JKP 泰国 Thailand 市场因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_tha_profitability_daily_vw_cap.csv,数据,JKP 泰国 Thailand 盈利因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_tha_size_daily_vw_cap.csv,数据,JKP 泰国 Thailand 规模因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_tha_value_daily_vw_cap.csv,数据,JKP 泰国 Thailand 价值因子（市值加权）（仅供参考，代码未使用）
 data/factors/jkp/JKP_tur_FF3_daily_decimal.csv,数据,JKP 土耳其 Turkey FF3 合成因子总表（含 RF）
 data/factors/jkp/JKP_tur_FF5_daily_decimal.csv,数据,JKP 土耳其 Turkey FF5 合成因子总表（含 RF）
-data/factors/jkp/JKP_tur_investment_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 投资因子（市值加权）
-data/factors/jkp/JKP_tur_mkt_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 市场因子（市值加权）
-data/factors/jkp/JKP_tur_profitability_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 盈利因子（市值加权）
-data/factors/jkp/JKP_tur_size_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 规模因子（市值加权）
-data/factors/jkp/JKP_tur_value_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 价值因子（市值加权）
+data/factors/jkp/JKP_tur_investment_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 投资因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_tur_mkt_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 市场因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_tur_profitability_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 盈利因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_tur_size_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 规模因子（市值加权）（仅供参考，代码未使用）
+data/factors/jkp/JKP_tur_value_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 价值因子（市值加权）（仅供参考，代码未使用）
 data/fx/usd_per_local_currency.csv,数据,美元兑各本币日度汇率
 data/metadata/benchmark_sample.csv,数据,本地市场基准清单（17 个）
 data/metadata/company_benchmark_pairing.csv,数据,公司—本地基准配对表
 data/metadata/company_sample.csv,数据,样本公司清单（75 家，含行业、规模、暴露分组）——总表
-data/metadata/factor_region_map.csv,数据,公司因子区域映射
+data/metadata/factor_region_map.csv,数据,公司因子区域映射（results/tables/ch4_ff_factor_region_assignment.csv 的副本，仅供参考；代码会重新计算）
 data/prices/benchmarks/000001_SS_Shanghai_Composite_Index.csv,数据,基准指数日度价格：SS Shanghai Composite Index
 data/prices/benchmarks/ATX_Austrian_Traded_Index.csv,数据,基准指数日度价格：Austrian Traded Index
 data/prices/benchmarks/AXJO_SP_ASX_200.csv,数据,基准指数日度价格：SP ASX 200

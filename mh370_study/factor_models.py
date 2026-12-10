@@ -5,9 +5,11 @@ Table 4-4: FF3 / FF5 multi-factor normal-return robustness.
 * 美元超额收益：本币价格按日度汇率（在股票交易日上前向填充，≤4 个自然日）换算为美元，再减美国无风险利率；
   USD excess returns: local prices converted with daily FX (forward-filled onto stock trading days,
   at most 4 calendar days) minus the US risk-free rate;
-* 发达市场用 Kenneth French 区域因子，新兴市场（中、马、韩、土、泰）用 JKP 国别因子，不以发达市场因子代替；
-  Developed markets use Kenneth French regional factors; emerging markets (CN, MY, KR, TR, TH) use JKP
-  country factors, with no developed-market proxy;
+* 因子区域按上市交易所分配（与基准配对一致）：发达市场上市（含港股、ADR）用 Kenneth French 区域因子，
+  新兴市场上市（上海、马来西亚、韩国、伊斯坦布尔、泰国）用 JKP 国别因子，不以发达市场因子代替；
+  Factor regions follow the listing exchange (as the benchmark pairing does): developed-market listings
+  (incl. Hong Kong and ADRs) use Kenneth French regional factors; emerging-market listings (Shanghai,
+  Malaysia, Korea, Istanbul, Thailand) use JKP country factors, with no developed-market proxy;
 * SCAR 方差含多因子预测误差项；MDE 采用 CAR 尺度上经 KP 膨胀的截面标准误。
   The SCAR variance includes the multi-factor prediction-error term; MDE uses the KP-inflated
   cross-sectional standard error on the CAR scale.
@@ -83,10 +85,36 @@ def load_price(path: Path) -> pd.DataFrame:
     return df.dropna().sort_values("date").reset_index(drop=True)
 
 
+# 上市交易所 → 因子区域（与基准指数配对一致，都按上市地）
+# Listing exchange → factor region (consistent with the benchmark pairing, which is also by listing market)
+EXCHANGE_FACTOR_REGION = {
+    "NYSE": "North America", "NASDAQ": "North America", "NYSE ADR": "North America", "NASDAQ ADR": "North America",
+    "Toronto Stock Exchange": "North America",
+    "XETRA": "Europe", "Euronext Paris": "Europe", "London Stock Exchange": "Europe", "SIX Swiss Exchange": "Europe",
+    "Oslo Bors": "Europe", "Vienna Stock Exchange": "Europe", "Bolsa de Madrid": "Europe",
+    "Tokyo Stock Exchange": "Japan",
+    "Hong Kong Stock Exchange": "Asia Pacific", "Australian Securities Exchange": "Asia Pacific", "NZX": "Asia Pacific", "Singapore Exchange": "Asia Pacific",
+    "Shanghai Stock Exchange": "JKP:chn", "Bursa Malaysia": "JKP:mys", "Korea Exchange": "JKP:kor", "Borsa Istanbul": "JKP:tur",
+    "Stock Exchange of Thailand": "JKP:tha",
+}
+JKP_NAME = {v: k for k, v in JKP_COUNTRY.items()}
+
+
 def assign_region(row: pd.Series, factors: dict) -> FactorAssignment:
-    """按交易市场 / 国别分配因子来源 / Assign the factor source by trading market or country."""
+    """按上市交易所分配因子来源（与基准配对同一规则）；交易所未登记时才按国别。
+    Assign the factor source by listing exchange (the same rule as the benchmark pairing); fall back to
+    the country only when the exchange is not listed.
+    """
     country, exchange, ticker = str(row.get("country_or_region", "")), str(row.get("exchange", "")), str(row.get("ticker", ""))
     kf = "Kenneth French regional"
+    region = EXCHANGE_FACTOR_REGION.get(exchange)
+    if region is not None and not region.startswith("JKP:"):
+        return FactorAssignment(region, region, kf, True, f"Listing-market assignment ({exchange})", "")
+    if region is not None:
+        code = region.split(":", 1)[1]
+        if (region, "FF3") in factors and (region, "FF5") in factors:
+            return FactorAssignment(region, "Emerging", "JKP country theme factors", True, f"Listing-market assignment ({exchange}); JKP {JKP_NAME.get(code, code)} country factors, no developed-market proxy", "")
+        return FactorAssignment(region, "Emerging", "unavailable", False, "Emerging-market daily factors required; no proxy used", f"factor_unavailable_emerging:{exchange}")
     if exchange in {"NYSE", "NASDAQ", "NYSE ADR", "NASDAQ ADR"} or "ADR" in exchange or ticker in ADR_TICKERS:
         return FactorAssignment("North America", "North America", kf, True, "US/Canada/ADR trading-market assignment", "")
     if country in {"United States", "Canada", "Mexico/United States ADR", "Panama/United States"}:
@@ -231,7 +259,7 @@ def infer_aggregate(event_df: pd.DataFrame, std_resids: dict[str, pd.Series], mo
     sub = sub[sub["Model_Status"].eq("OK")].copy()
     if sub.empty:
         return pd.DataFrame()
-    inf = engine.cross_sectional_inference(sub, abs(ESTIMATION_WINDOW[1] - ESTIMATION_WINDOW[0]) + 1)
+    inf = engine.cross_sectional_inference(sub, abs(ESTIMATION_WINDOW[1] - ESTIMATION_WINDOW[0]) + 1, n_params=len(FACTOR_COLS[model]) + 1)
     firm_fdr = {str(w): int(np.nansum(bh_fdr(g["Firm_p"].to_numpy(float)) <= 0.05)) for w, g in sub.groupby("Window_Type")}
     return _fmt_rows(inf, firm_fdr, model, region, _ff_notes)
 

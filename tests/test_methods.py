@@ -187,3 +187,29 @@ def test_windows_covering_mh17_are_flagged_reference_only():
     assert cs.loc["post120", "Window_Status"] == "spans_MH17_reference_only"
     vol = engine.volatility_response(assets, market)
     assert not vol["Post60_Covers_MH17"].any() and vol["Post120_Covers_MH17"].all()
+
+
+def test_listing_market_region_and_factor_assignment_agree():
+    from mh370_study.factor_models import assign_region
+    from mh370_study.stats_utils import market_region_of, region_of
+
+    # ADR 按交易日历归美洲；注册国家口径仍为亚洲 / ADRs follow the US calendar; domicile region stays Asia
+    assert market_region_of("NASDAQ ADR", "China") == "Americas"
+    assert region_of("China") == "Asia"
+    factors = {("JKP:chn", "FF3"): None, ("JKP:chn", "FF5"): None}
+    h_share = pd.Series({"ticker": "0753.HK", "exchange": "Hong Kong Stock Exchange", "country_or_region": "China"})
+    a_share = pd.Series({"ticker": "600009.SS", "exchange": "Shanghai Stock Exchange", "country_or_region": "China"})
+    adr = pd.Series({"ticker": "TCOM", "exchange": "NASDAQ ADR", "country_or_region": "China"})
+    assert assign_region(h_share, factors).factor_region == "Asia Pacific"
+    assert assign_region(a_share, factors).factor_region == "JKP:chn"
+    assert assign_region(adr, factors).factor_region == "North America"
+
+
+def test_patell_denominator_uses_model_degrees_of_freedom():
+    ev = pd.DataFrame({"Ticker": list("ABCD"), "Window_Type": "w", "Actual_CAR": [0.01, 0.02, -0.01, 0.03],
+                       "SCAR": [0.5, 1.0, -0.2, 1.5], "L_est": 181, "Model_Status": "OK"})
+    engine = EventStudyEngine(EventStudyConfig(event_date="2014-03-10"))
+    z2 = engine.cross_sectional_inference(ev, 181, n_params=2).iloc[0]["Patell_z"]
+    z6 = engine.cross_sectional_inference(ev, 181, n_params=6).iloc[0]["Patell_z"]
+    assert np.isclose(z2, 2.8 / np.sqrt(4 * 179 / 177))
+    assert np.isclose(z6, 2.8 / np.sqrt(4 * 175 / 173))
