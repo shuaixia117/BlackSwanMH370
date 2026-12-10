@@ -1,11 +1,11 @@
 path,category,description
 .gitignore,root,Git ignore rules
-CONSISTENCY_AUDIT_cn.md,root,Consistency audit report (Chinese)
-CONSISTENCY_AUDIT_en.md,root,Consistency audit report (English)
 METHODS_cn.md,root,Methods and models (Chinese)
 METHODS_en.md,root,Methods and models (English)
 README.md,root,Project description (English; repository homepage)
 README_cn.md,root,Project description (Chinese)
+assets/banner_cn.svg,assets,README banner (Chinese)
+assets/banner_en.svg,assets,README banner (English)
 data/factors/french/Asia_Pacific_FF3_daily_decimal.csv,data,Kenneth French Asia Pacific FF3 daily factors (decimal)
 data/factors/french/Asia_Pacific_FF5_daily_decimal.csv,data,Kenneth French Asia Pacific FF5 daily factors (decimal)
 data/factors/french/Developed_FF3_daily_decimal.csv,data,Kenneth French Developed FF3 daily factors (decimal) (reference; not used by the code)

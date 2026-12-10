@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="('MH370 as a Black Swan', 'How an aviation disaster hit global capital markets')">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07152b"/><stop offset="0.55" stop-color="#0d2a4d"/><stop offset="1" stop-color="#15406e"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b6b" stop-opacity="0.35"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/></linearGradient>
+<linearGradient id="arc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fb3ff" stop-opacity="0"/><stop offset="0.5" stop-color="#7fb3ff" stop-opacity="0.8"/><stop offset="1" stop-color="#7fb3ff" stop-opacity="0.1"/></linearGradient>
+<style>
+text{font-family:"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif}
+.t{fill:#ffffff;font-size:50px;font-weight:700;letter-spacing:0.5px}
+.s{fill:#b9cbe4;font-size:23px}
+.k{fill:#7fb3ff;font-size:15px;font-weight:600;letter-spacing:3px}
+.chipb{fill:#ffffff;font-size:21px;font-weight:700}
+.chips{fill:#b9cbe4;font-size:16px;font-weight:400}
+.f{fill:#8fa6c4;font-size:14px}
+.lab{fill:#ffd166;font-size:14px;font-weight:600}
+</style>
+</defs>
+<rect width="1280" height="360" fill="url(#bg)"/>
+<g stroke="#ffffff" stroke-opacity="0.04"><line x1="0" y1="40" x2="1280" y2="40"/><line x1="0" y1="80" x2="1280" y2="80"/><line x1="0" y1="120" x2="1280" y2="120"/><line x1="0" y1="160" x2="1280" y2="160"/><line x1="0" y1="200" x2="1280" y2="200"/><line x1="0" y1="240" x2="1280" y2="240"/><line x1="0" y1="280" x2="1280" y2="280"/><line x1="0" y1="320" x2="1280" y2="320"/><line x1="40" y1="0" x2="40" y2="360"/><line x1="80" y1="0" x2="80" y2="360"/><line x1="120" y1="0" x2="120" y2="360"/><line x1="160" y1="0" x2="160" y2="360"/><line x1="200" y1="0" x2="200" y2="360"/><line x1="240" y1="0" x2="240" y2="360"/><line x1="280" y1="0" x2="280" y2="360"/><line x1="320" y1="0" x2="320" y2="360"/><line x1="360" y1="0" x2="360" y2="360"/><line x1="400" y1="0" x2="400" y2="360"/><line x1="440" y1="0" x2="440" y2="360"/><line x1="480" y1="0" x2="480" y2="360"/><line x1="520" y1="0" x2="520" y2="360"/><line x1="560" y1="0" x2="560" y2="360"/><line x1="600" y1="0" x2="600" y2="360"/><line x1="640" y1="0" x2="640" y2="360"/><line x1="680" y1="0" x2="680" y2="360"/><line x1="720" y1="0" x2="720" y2="360"/><line x1="760" y1="0" x2="760" y2="360"/><line x1="800" y1="0" x2="800" y2="360"/><line x1="840" y1="0" x2="840" y2="360"/><line x1="880" y1="0" x2="880" y2="360"/><line x1="920" y1="0" x2="920" y2="360"/><line x1="960" y1="0" x2="960" y2="360"/><line x1="1000" y1="0" x2="1000" y2="360"/><line x1="1040" y1="0" x2="1040" y2="360"/><line x1="1080" y1="0" x2="1080" y2="360"/><line x1="1120" y1="0" x2="1120" y2="360"/><line x1="1160" y1="0" x2="1160" y2="360"/><line x1="1200" y1="0" x2="1200" y2="360"/><line x1="1240" y1="0" x2="1240" y2="360"/></g>
+<path d="M 40 300 Q 640 -60 1240 120" fill="none" stroke="url(#arc)" stroke-width="2" stroke-opacity="0.6" stroke-dasharray="8 8"/>
+<polygon points="900,320 900.0,168.0 909.0,164.3 918.0,160.5 927.0,163.2 936.0,159.4 945.0,156.7 954.0,159.2 963.0,165.4 972.0,167.6 981.0,175.3 990.0,172.4 999.0,180.4 1008.0,180.2 1017.0,185.4 1026.0,187.5 1035.0,189.4 1044.0,188.5 1053.0,185.1 1062.0,186.9 1071.0,189.2 1080.0,187.7 1089.0,193.5 1098.0,199.3 1107.0,197.6 1116.0,194.4 1125.0,193.0 1134.0,193.9 1143.0,192.5 1152.0,191.8 1161.0,198.0 1170.0,196.5 1179.0,204.5 1188.0,204.7 1197.0,204.3 1206.0,201.3 1215.0,203.8 1224.0,210.2 1233.0,215.3 1242.0,214.7 1242,320" fill="url(#fade)"/>
+<polyline points="900.0,168.0 909.0,164.3 918.0,160.5 927.0,163.2 936.0,159.4 945.0,156.7 954.0,159.2 963.0,165.4 972.0,167.6 981.0,175.3 990.0,172.4 999.0,180.4 1008.0,180.2 1017.0,185.4 1026.0,187.5 1035.0,189.4 1044.0,188.5 1053.0,185.1 1062.0,186.9 1071.0,189.2 1080.0,187.7 1089.0,193.5 1098.0,199.3 1107.0,197.6 1116.0,194.4 1125.0,193.0 1134.0,193.9 1143.0,192.5 1152.0,191.8 1161.0,198.0 1170.0,196.5 1179.0,204.5 1188.0,204.7 1197.0,204.3 1206.0,201.3 1215.0,203.8 1224.0,210.2 1233.0,215.3 1242.0,214.7" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linejoin="round"/>
+<line x1="936" y1="60" x2="936" y2="320" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="944" y="76" class="lab">MH370 · 2014-03-10</text>
+<line x1="900" y1="170" x2="1242" y2="170" stroke="#ffffff" stroke-opacity="0.25"/>
+<text x="64" y="82" class="k">EVENT STUDY  ·  2012 – 2016</text>
+<text x="64" y="150" class="t">MH370 as a Black Swan</text>
+<text x="64" y="205" class="t" style="font-size:31px;font-weight:600;fill:#dbe7f7">How an aviation disaster hit global capital markets</text>
+<text x="64" y="244" class="s">Event study · DCC contagion · volatility DiD · GARCH-VaR · power analysis</text>
+<g transform="translate(64,270)"><rect width="119" height="46" rx="23" fill="#ffffff" fill-opacity="0.08" stroke="#7fb3ff" stroke-opacity="0.45"/><text x="20" y="30" class="chipb">75<tspan class="chips" dx="8">firms</tspan></text></g><g transform="translate(197,270)"><rect width="137" height="46" rx="23" fill="#ffffff" fill-opacity="0.08" stroke="#7fb3ff" stroke-opacity="0.45"/><text x="20" y="30" class="chipb">23<tspan class="chips" dx="8">markets</tspan></text></g><g transform="translate(348,270)"><rect width="128" height="46" rx="23" fill="#ffffff" fill-opacity="0.08" stroke="#7fb3ff" stroke-opacity="0.45"/><text x="20" y="30" class="chipb">35<tspan class="chips" dx="8">tables</tspan></text></g><g transform="translate(490,270)"><rect width="120" height="46" rx="23" fill="#ffffff" fill-opacity="0.08" stroke="#7fb3ff" stroke-opacity="0.45"/><text x="20" y="30" class="chipb">6<tspan class="chips" dx="8">figures</tspan></text></g>
+</svg>

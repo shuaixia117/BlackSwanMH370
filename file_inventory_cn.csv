@@ -1,11 +1,11 @@
 ﻿路径,类别,说明
 .gitignore,根目录,Git 忽略规则
-CONSISTENCY_AUDIT_cn.md,根目录,一致性核验报告（中文）
-CONSISTENCY_AUDIT_en.md,根目录,一致性核验报告（英文）
 METHODS_cn.md,根目录,方法与模型说明（中文）
 METHODS_en.md,根目录,方法与模型说明（英文）
 README.md,根目录,项目说明（英文，仓库首页）
 README_cn.md,根目录,项目说明（中文）
+assets/banner_cn.svg,素材,README 横幅图（中文）
+assets/banner_en.svg,素材,README 横幅图（英文）
 data/factors/french/Asia_Pacific_FF3_daily_decimal.csv,数据,Kenneth French Asia Pacific 区域 FF3 日度因子（小数）
 data/factors/french/Asia_Pacific_FF5_daily_decimal.csv,数据,Kenneth French Asia Pacific 区域 FF5 日度因子（小数）
 data/factors/french/Developed_FF3_daily_decimal.csv,数据,Kenneth French Developed 区域 FF3 日度因子（小数）（仅供参考，代码未使用）
