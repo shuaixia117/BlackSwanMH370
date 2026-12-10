@@ -18,13 +18,13 @@
     "Ch.3 data diagnostics": 1.0,
     "Ch.4 event study": 1.7,
     "Ch.6 volatility": 1.1,
-    "Ch.7 GARCH-VaR": 196.1,
-    "Ch.5 contagion tests": 5.8,
-    "Robustness checks": 3.0,
-    "Table 4-4 multi-factor": 3.6,
+    "Ch.7 GARCH-VaR": 205.0,
+    "Ch.5 contagion tests": 6.2,
+    "Robustness checks": 3.5,
+    "Table 4-4 multi-factor": 4.3,
     "Ch.8-9 power and summary": 0.3,
-    "Figures": 2.2
+    "Figures": 3.1
   },
-  "elapsed_seconds": 214.9,
+  "elapsed_seconds": 226.2,
   "command": "python -W ignore -m mh370_study.run_all"
 }

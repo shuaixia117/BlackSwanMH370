@@ -159,7 +159,7 @@ Full formulas and parameters: [METHODS_en.md](METHODS_en.md).
   <img src="results/figures/figure4_1_event_time_caar.png" alt="Event-time CAAR" width="92%"/>
 </p>
 
-**Fig. 4-1.** The all-firm cumulative average abnormal return (black) drifts down after the event. The grey band is a 95% interval that ignores cross-sectional correlation and excludes zero at times; once that correlation is corrected for, the decline is no longer significant. High-exposure airlines (red) did *not* fall more than the rest (blue).
+**Fig. 4-1.** The all-firm cumulative average abnormal return (dark navy) drifts down after the event. The shaded band is a 95% interval that ignores cross-sectional correlation and excludes zero at times; once that correlation is corrected for, the decline is no longer significant. High-exposure airlines (red) did *not* fall more than the other firms (blue). The grey area beyond +60 days, which contains MH17, is for reference only.
 
 ### Price reaction by window
 
@@ -187,7 +187,7 @@ No window is significant after the correction. Without it, the long window would
   <img src="results/figures/figure8_1_power_mde_forest.png" alt="Power forest plot" width="80%"/>
 </p>
 
-**Fig. 8-1.** A red dot (MDE at 80% power) to the right of the blue square (plausible effect) means the test was unlikely to detect a realistic effect.
+**Fig. 8-1.** Each dot is a test's minimum detectable effect at 80% power divided by a plausible effect size. Dots to the right of 1× (the shaded side) mean the test would likely miss a realistic effect; colours give the power verdict.
 
 <details>
 <summary><b>More figures: data coverage and VaR boundaries</b></summary>

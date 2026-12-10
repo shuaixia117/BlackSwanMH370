@@ -1,6 +1,10 @@
 """论文图形：图 3-1 数据覆盖热力图、图 4-1 CAAR 路径、DCC 路径、VaR 边界与覆盖率、功效森林图。
 Figures: data-coverage heatmap (Fig. 3-1), CAAR paths (Fig. 4-1), DCC path, VaR boundaries and
 coverage, and the power forest plot.
+
+所有图共用一套配色与样式（与 README 横幅一致），标签使用可读名称，时间序列图统一标出 MH370 与 MH17。
+All figures share one palette and style (matching the README banner), use readable labels, and
+mark both MH370 and MH17 on every time-series chart.
 """
 
 from __future__ import annotations
@@ -17,6 +21,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.colors import ListedColormap  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
+from matplotlib.ticker import FuncFormatter, PercentFormatter  # noqa: E402
 
 from .data_alignment import DataAligner  # noqa: E402
 from .config import EVENT_DATE, MH17_DATE  # noqa: E402
@@ -24,8 +29,114 @@ from .contagion_tests import DccConfig, DccFdrEngine  # noqa: E402
 from .garch_var import GarchVarEngine  # noqa: E402
 from .stats_utils import market_region_of  # noqa: E402
 
+# ---- 配色与样式 / palette and style -------------------------------------------------
+NAVY, BLUE, SKY = "#0d2a4d", "#3b6fb6", "#8fb8ec"
+CORAL, GOLD, GREY, INK, MUTED = "#e05252", "#d99a00", "#8a94a6", "#1f2937", "#6b7280"
+
+plt.rcParams.update({
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"],
+    "font.size": 10,
+    "axes.titlesize": 13.5,
+    "axes.titleweight": "bold",
+    "axes.titlelocation": "left",
+    "axes.titlecolor": INK,
+    "axes.labelcolor": INK,
+    "axes.edgecolor": "#c7cdd6",
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.grid": True,
+    "axes.axisbelow": True,
+    "grid.color": "#e8ebf0",
+    "grid.linewidth": 0.8,
+    "xtick.color": "#4b5563",
+    "ytick.color": "#4b5563",
+    "legend.frameon": False,
+    "legend.fontsize": 9,
+    "figure.facecolor": "white",
+    "savefig.dpi": 200,
+    "savefig.bbox": "tight",
+    "savefig.facecolor": "white",
+})
+
 # 上市地区域 → 图中三大市场 / listing-market region → the figure's three macro regions
 MACRO = {"Asia": "1_Asia-Pacific", "Oceania": "1_Asia-Pacific", "Europe": "2_Europe", "Americas": "3_North America"}
+REGION_COLORS = [BLUE, GOLD, CORAL]  # Asia-Pacific, Europe, North America
+
+# GARCH 分布的显示名 / display names of GARCH innovation distributions
+DIST_LABEL = {"normal": "normal", "studentst": "Student-t", "skewt": "skewed t"}
+
+# 功效表目标的可读名称 / readable names for power-table targets
+POWER_LABEL = {
+    "aggregate_CAR_long": "CAR [−5,+30]",
+    "aggregate_CAR_post120": "CAR [+1,+120] (spans MH17)",
+    "exposure_gradient_long": "Exposure-gradient slope",
+    "size_moderation_AVR": "logAVR60 regression",
+    "size_contrast_CAR_within_airport": "Size contrast in CAR: airports",
+    "size_contrast_CAR_within_tourism_hotel": "Size contrast in CAR: hotels and tourism",
+    "aggregate_logAVR_60": "Mean logAVR, 60 days",
+    "volatility_DiD_logAVR_60": "Volatility DiD, 60 days",
+    "dcc_shift_intra_region_high_corr": "DCC shift, intra-region pair",
+    "dcc_shift_cross_region_low_corr": "DCC shift, cross-region pair",
+}
+ESTIMATOR_LABEL = {
+    "Plain_CS": "Plain-CS", "BMP": "BMP", "ADJ_BMP": "ADJ-BMP",
+    "size_main_logAVR60": "size main effect", "size_x_exposure_logAVR60": "size × exposure",
+}
+VERDICT_STYLE = {
+    "SIGNIFICANT_EFFECT": (GOLD, "Significant effect"),
+    "INFORMATIVE_NULL": (BLUE, "Informative null"),
+    "UNDERPOWERED": (CORAL, "Underpowered"),
+}
+
+
+def _title(ax, title: str, subtitle: str | None = None) -> None:
+    """左对齐标题加灰色副标题 / left-aligned title with a grey subtitle."""
+    ax.set_title(title, pad=24 if subtitle else 10)
+    if subtitle:
+        ax.text(0, 1.02, subtitle, transform=ax.transAxes, color=MUTED, fontsize=9.5, va="bottom", ha="left")
+
+
+def _mark(ax, x, label: str, color: str, ls: str, ha: str = "left", y: float = 0.98, boxed: bool = False) -> None:
+    """在 x 处画竖线并在顶部标注 / vertical marker line with a label near the top."""
+    ax.axvline(x, color=color, ls=ls, lw=1.3, zorder=3)
+    pad = " " if ha == "left" else ""
+    ax.text(x, y, f"{pad}{label}{'' if ha == 'left' else ' '}", transform=ax.get_xaxis_transform(),
+            color=color, fontsize=8.5, fontweight="bold", va="top", ha=ha, zorder=4,
+            bbox=dict(facecolor="white", edgecolor="none", pad=1.5, alpha=0.9) if boxed else None)
+
+
+def _mark_events(ax, event=EVENT_DATE, mh17=MH17_DATE) -> None:
+    """时间轴图标出 MH370 与 MH17 / mark MH370 and MH17 on a date axis."""
+    _mark(ax, pd.Timestamp(event), "MH370", GOLD, "--", ha="right")
+    _mark(ax, pd.Timestamp(mh17), "MH17", GREY, ":")
+
+
+def firm_names(companies_dir: Path) -> dict[str, str]:
+    """代码 → 公司名（取自价格文件）/ ticker → company name, read from the price files."""
+    names = {}
+    for f in sorted(Path(companies_dir).glob("*.csv")):
+        d = pd.read_csv(f, usecols=["ticker", "company_name"], nrows=1)
+        names[str(d["ticker"].iloc[0])] = str(d["company_name"].iloc[0])
+    return names
+
+
+def event_time_of(companies_dir: Path, event_date: str, date: str) -> int | None:
+    """某日期在各公司本地交易日历上的事件时间 τ 的中位数（该日或之后的首个交易日）。
+    Median event time τ of a date across firms' local trading calendars (first trading day on or after it).
+    """
+    ev, target, taus = pd.Timestamp(event_date), pd.Timestamp(date), []
+    for f in sorted(Path(companies_dir).glob("*.csv")):
+        d = pd.DatetimeIndex(pd.read_csv(f, usecols=["date"], parse_dates=["date"])["date"]).sort_values()
+        if (d >= ev).any() and (d >= target).any():
+            taus.append(int(d.searchsorted(target)) - int(d.searchsorted(ev)))
+    return int(np.median(taus)) if taus else None
+
+
+def _save(fig, out_png: Path) -> None:
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_png)
+    plt.close(fig)
 
 
 def coverage_heatmap(companies_dir: Path, out_png: Path) -> None:
@@ -49,12 +160,11 @@ def coverage_heatmap(companies_dir: Path, out_png: Path) -> None:
     def nearest(t):
         return int(np.argmin(np.abs(all_dates - pd.Timestamp(t))))
 
-    fig, ax = plt.subplots(figsize=(12, 8))
-    ax.imshow(M, aspect="auto", cmap=ListedColormap(["white", "#2c7fb8", "#d95f0e", "#31a354"]), vmin=0, vmax=3, interpolation="nearest")
-    ax.axvline(nearest(EVENT_DATE), color="red", lw=1.3)
-    ax.axvline(nearest(MH17_DATE), color="black", lw=1.0, ls="--")
-    ax.text(nearest(EVENT_DATE) - 7, 1.5, "MH370", color="red", rotation=90, va="top", ha="right", fontsize=8)
-    ax.text(nearest(MH17_DATE) + 7, 1.5, "MH17", color="black", rotation=90, va="top", ha="left", fontsize=8)
+    fig, ax = plt.subplots(figsize=(12, 7.5))
+    ax.grid(False)
+    ax.imshow(M, aspect="auto", cmap=ListedColormap(["white", *REGION_COLORS]), vmin=0, vmax=3, interpolation="nearest")
+    _mark(ax, nearest(EVENT_DATE), "MH370", INK, "--", ha="right", y=0.985, boxed=True)
+    _mark(ax, nearest(MH17_DATE), "MH17", INK, ":", y=0.985, boxed=True)
     years = pd.date_range(all_dates.min().normalize().replace(month=1, day=1), all_dates.max(), freq="YS")
     ax.set_xticks([nearest(y) for y in years])
     ax.set_xticklabels([y.year for y in years])
@@ -65,48 +175,61 @@ def coverage_heatmap(companies_dir: Path, out_png: Path) -> None:
         start += n
     for s, _e, _m in blocks:
         if s > 0:
-            ax.axhline(s - 0.5, color="black", lw=0.8)
+            ax.axhline(s - 0.5, color="white", lw=2.5)
     ax.set_yticks([(s + e) / 2 - 0.5 for s, e, _ in blocks])
-    ax.set_yticklabels([m.split("_", 1)[1] for _, _, m in blocks], rotation=90, va="center")
-    ax.set_ylabel(f"Firms (grouped by listing-market region, n={len(rows)})")
-    ax.set_xlabel("Trading calendar (2012-2016)")
-    ax.set_title("Data coverage: firm x trading-day availability", pad=12)
+    ax.set_yticklabels([f"{m.split('_', 1)[1]}\n{e - s} firms" for s, e, m in blocks], fontsize=10)
+    ax.tick_params(axis="y", length=0)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_visible(False)
+    ax.set_xlabel("Trading calendar")
+    _title(ax, f"Data coverage across {len(rows)} firms",
+           "Each row is a firm and each column a trading day; white gaps are local holidays or missing prices")
     ax.legend(
-        handles=[Patch(facecolor="#2c7fb8", label="Asia-Pacific"), Patch(facecolor="#d95f0e", label="Europe"), Patch(facecolor="#31a354", label="North America"), Patch(facecolor="white", edgecolor="gray", label="No trading / missing")],
-        loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=4, frameon=False,
+        handles=[Patch(facecolor=c, label=lab) for c, lab in zip(REGION_COLORS, ("Asia-Pacific", "Europe", "North America"))]
+        + [Patch(facecolor="white", edgecolor=GREY, label="No trading / missing")],
+        loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=4,
     )
-    plt.tight_layout()
-    out_png.parent.mkdir(parents=True, exist_ok=True)
-    plt.savefig(out_png, dpi=200, bbox_inches="tight")
-    plt.close(fig)
+    _save(fig, out_png)
 
 
-def caar_paths(caar_overall: pd.DataFrame, caar_groups: pd.DataFrame, out_png: Path) -> None:
-    """图 4-1：事件时间 CAAR 与 95% 置信带，叠加高/低暴露组。
-    Figure 4-1: event-time CAAR with a 95% band, plus high/low exposure groups.
+def caar_paths(caar_overall: pd.DataFrame, caar_groups: pd.DataFrame, out_png: Path,
+               mh17_tau: int | None = None, confirmatory_end: int = 60) -> None:
+    """图 4-1：事件时间 CAAR 与 95% 置信带，叠加高/低暴露组；标出 MH17 并把 +60 之后标为仅供参考。
+    Figure 4-1: event-time CAAR with a 95% band plus high/low exposure groups; marks MH17 and
+    shades the span beyond +60 as reference only.
     """
     if caar_overall.empty:
         return
     tau, mean, se = caar_overall["tau"], caar_overall["CAAR"], caar_overall["SE_CAAR"]
-    plt.figure(figsize=(11, 5))
-    plt.plot(tau, mean, color="black", linewidth=1.4, label=f"All firms (N={int(caar_overall['N'].iloc[0])})")
-    plt.fill_between(tau, mean - 1.96 * se, mean + 1.96 * se, color="black", alpha=0.15, label="95% band")
-    for group, color in (("treated_high_exposure", "firebrick"), ("control_lower_exposure", "steelblue")):
+    fig, ax = plt.subplots(figsize=(11, 5.4))
+    if confirmatory_end is not None and tau.max() > confirmatory_end:
+        ax.axvspan(confirmatory_end, tau.max(), color="#f1f3f6", zorder=0, lw=0)
+        ax.text(tau.max(), 0.02, f"beyond +{confirmatory_end}: reference only ", transform=ax.get_xaxis_transform(),
+                ha="right", va="bottom", color=MUTED, fontsize=8.5, style="italic")
+    ax.fill_between(tau, mean - 1.96 * se, mean + 1.96 * se, color=NAVY, alpha=0.12, lw=0,
+                    label="95% band (no cross-sectional correction)")
+    ax.plot(tau, mean, color=NAVY, lw=2.2, label=f"All firms (N={int(caar_overall['N'].iloc[0])})")
+    group_style = {"treated_high_exposure": (CORAL, "High-exposure airlines"), "control_lower_exposure": (BLUE, "Other firms")}
+    for group, (color, label) in group_style.items():
         sub = caar_groups[caar_groups["group"] == group] if not caar_groups.empty else pd.DataFrame()
         if len(sub):
-            plt.plot(sub["tau"], sub["CAAR"], color=color, linewidth=1.1, label=f"{group} (N={int(sub['N'].iloc[0])})")
-    plt.axvline(0, color="red", linestyle="--", linewidth=0.8, label="MH370")
-    plt.axhline(0, color="gray", linewidth=0.6)
-    plt.title("Event-time cumulative average abnormal return (CAAR)")
-    plt.xlabel("Event time tau (trading days)")
-    plt.ylabel("CAAR")
-    plt.legend(fontsize=8)
-    plt.tight_layout()
-    plt.savefig(out_png, dpi=200)
-    plt.close()
+            ax.plot(sub["tau"], sub["CAAR"], color=color, lw=1.6, label=f"{label} (N={int(sub['N'].iloc[0])})")
+    ax.axhline(0, color=GREY, lw=0.9)
+    _mark(ax, 0, "MH370", GOLD, "--")
+    if mh17_tau is not None and tau.min() <= mh17_tau <= tau.max():
+        _mark(ax, mh17_tau, f"MH17 (τ≈{mh17_tau})", GREY, ":", ha="right")
+    ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    ax.set_xlim(tau.min(), tau.max())
+    ax.set_xlabel("Trading days relative to the event (τ)")
+    ax.set_ylabel("CAAR")
+    _title(ax, "Cumulative average abnormal return around MH370",
+           f"Market-model abnormal returns, τ = {int(tau.min())} … +{int(tau.max())}".replace("= -", "= −"))
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
+    _save(fig, out_png)
 
 
-def var_boundary(asset_returns: pd.DataFrame, out_png: Path, engine: GarchVarEngine, ticker: str = "AIRPORT.KL") -> None:
+def var_boundary(asset_returns: pd.DataFrame, out_png: Path, engine: GarchVarEngine, ticker: str = "AIRPORT.KL",
+                 names: dict[str, str] | None = None) -> None:
     """图 7-1：已实现收益与 GARCH 样本外 VaR 边界（复用 GARCH 缓存）。
     Figure 7-1: realised returns versus GARCH out-of-sample VaR boundaries (reuses the GARCH cache).
     """
@@ -119,22 +242,25 @@ def var_boundary(asset_returns: pd.DataFrame, out_png: Path, engine: GarchVarEng
     q05 = engine._distribution_quantile(selected, 0.05)
     paths, _resid, oos_idx, _ = engine._rolling_oos_forecasts(x, (0.05, 0.01))
     v95, v99 = pd.Series(paths[0.05], index=oos_idx), pd.Series(paths[0.01], index=oos_idx)
-    fig, ax = plt.subplots(figsize=(11, 5))
-    ax.plot(x.index, x, label=f"{t} log return", linewidth=0.6, color="steelblue", alpha=0.7)
-    ax.plot(x.index, mu_in + q05 * sigma_in, label=f"In-sample 95% conditional bound (GARCH, {selected['dist']})", linewidth=0.8, color="gray", alpha=0.55)
-    ax.plot(v95.index, -v95, label="OOS 95% VaR (GARCH)", linewidth=1.1, color="darkorange")
-    ax.plot(v99.index, -v99, label="OOS 99% VaR (GARCH)", linewidth=1.1, color="firebrick", linestyle="--")
+    dist = DIST_LABEL.get(str(selected["dist"]), str(selected["dist"]))
+    name = (names or {}).get(t)
+    fig, ax = plt.subplots(figsize=(11, 5.4))
+    ax.plot(x.index, x, label="Daily log return", lw=0.6, color=GREY, alpha=0.75)
+    ax.plot(x.index, mu_in + q05 * sigma_in, label=f"In-sample 95% bound ({dist})", lw=0.9, color=SKY)
+    ax.plot(v95.index, -v95, label="Out-of-sample 95% VaR", lw=1.1, color=BLUE)
+    ax.plot(v99.index, -v99, label="Out-of-sample 99% VaR", lw=1.1, color=CORAL, ls="--")
     aligned = x.loc[oos_idx]
     br = aligned[aligned < -v95.reindex(aligned.index)]
-    ax.scatter(br.index, br.values, color="darkorange", s=12, zorder=5, label=f"95% VaR breaches (n={len(br)})")
-    ax.axhline(0, color="black", linewidth=0.6)
-    ax.set_title(f"Realized returns versus GARCH(1,1) OOS VaR boundaries\n(OOS expanding-window, burn-in = {engine.config.oos_burn_in} obs.)")
-    ax.set_xlabel("Date")
+    ax.scatter(br.index, br.values, color=GOLD, s=14, zorder=5, edgecolor="white", lw=0.4, label=f"95% VaR breaches (n={len(br)})")
+    ax.axhline(0, color=INK, lw=0.6)
+    _mark_events(ax)
+    ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
     ax.set_ylabel("Daily log return")
-    ax.legend(fontsize=8)
-    plt.tight_layout()
-    plt.savefig(out_png, dpi=200)
-    plt.close(fig)
+    _title(ax, f"{name} ({t}): returns versus GARCH(1,1) VaR" if name else f"{t}: returns versus GARCH(1,1) VaR",
+           f"Expanding-window out-of-sample forecasts, refit every {engine.config.oos_refit_frequency} days after a "
+           f"{engine.config.oos_burn_in}-day burn-in")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=3)
+    _save(fig, out_png)
 
 
 def var_coverage(table_b: pd.DataFrame, out_png: Path) -> None:
@@ -145,42 +271,71 @@ def var_coverage(table_b: pd.DataFrame, out_png: Path) -> None:
         return
     expected = [1.0 - lv for lv in levels]
     observed = [data[data["VaR_Level"] == lv]["Failures"].sum() / data[data["VaR_Level"] == lv]["OOS_T"].sum() for lv in levels]
-    x, w = np.arange(len(levels)), 0.38
-    plt.figure(figsize=(8, 5))
-    plt.bar(x - w / 2, expected, w, color="gray", label="Expected (nominal tail)")
-    plt.bar(x + w / 2, observed, w, color="firebrick", label="Observed (pooled)")
-    plt.xticks(x, [f"VaR {lv:g}" for lv in levels])
-    plt.ylabel("Exceedance rate")
-    plt.title("Multi-level VaR coverage: observed vs expected")
-    plt.legend()
-    plt.tight_layout()
-    plt.savefig(out_png, dpi=200)
-    plt.close()
+    x, w = np.arange(len(levels)), 0.36
+    fig, ax = plt.subplots(figsize=(8.5, 5))
+    ax.grid(axis="x", visible=False)
+    b1 = ax.bar(x - w / 2, expected, w, color="#c9ced8", label="Nominal tail probability")
+    b2 = ax.bar(x + w / 2, observed, w, color=CORAL, label="Observed exceedance rate (pooled)")
+    for bars, color in ((b1, MUTED), (b2, CORAL)):
+        for b in bars:
+            ax.text(b.get_x() + b.get_width() / 2, b.get_height(), f"{b.get_height():.2%}", ha="center", va="bottom",
+                    fontsize=8.5, color=color, fontweight="bold")
+    ax.set_xticks(x, [f"{lv:.1%}".replace(".0%", "%") + " VaR" for lv in levels])
+    ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    ax.set_ylabel("Share of out-of-sample days")
+    ax.set_ylim(0, max(max(expected), max(observed)) * 1.15)
+    _title(ax, "Multilevel VaR coverage", "Pooled out-of-sample exceedance rate across firms vs. the nominal tail probability")
+    ax.legend(loc="upper right")
+    _save(fig, out_png)
+
+
+def _power_label(target: str, estimator: str, duplicated: bool) -> str:
+    base = POWER_LABEL.get(target, target.replace("_", " "))
+    if duplicated:
+        est = ESTIMATOR_LABEL.get(estimator, estimator.replace("_", " "))
+        return f"{base} · {est}"
+    return base
 
 
 def power_forest(power: pd.DataFrame, out_png: Path) -> None:
-    """图 8-1：MDE 与合理效应量对照 / Figure 8-1: MDE versus plausible effect sizes."""
+    """图 8-1：MDE 与合理效应量之比（对数轴），按功效判定着色。
+    Figure 8-1: ratio of the MDE to a plausible effect (log axis), coloured by power verdict.
+    """
     data = power.dropna(subset=["MDE_80pct", "plausible"]).reset_index(drop=True)
+    data = data[data["plausible"] > 0]
     if data.empty:
         return
-    y = np.arange(len(data))
-    plt.figure(figsize=(10, max(6, 0.4 * len(data) + 1.5)))
-    for i, (m, p) in enumerate(zip(data["MDE_80pct"], data["plausible"])):
-        plt.plot([min(m, p), max(m, p)], [i, i], color="gray", linewidth=0.8, zorder=1)
-    plt.scatter(data["MDE_80pct"], y, color="firebrick", zorder=3, label="MDE@80%")
-    plt.scatter(data["plausible"], y, color="steelblue", marker="s", zorder=3, label="Plausible effect")
+    ratio = (data["MDE_80pct"] / data["plausible"]).to_numpy()
     dup = data["target"].duplicated(keep=False)
-    labels = [f"{t} [{e}]" if d else str(t) for t, e, d in zip(data["target"], data["estimator"], dup)]
-    plt.yticks(y, [lab[:48] for lab in labels], fontsize=7)
-    plt.xlabel("Effect size")
-    plt.title("Detectability: MDE@80% vs plausible effect")
-    plt.legend()
-    plt.tight_layout()
-    plt.savefig(out_png, dpi=200)
-    plt.close()
+    labels = [_power_label(str(t), str(e), bool(d)) for t, e, d in zip(data["target"], data["estimator"], dup)]
+    y = np.arange(len(data))[::-1]
+    fig, ax = plt.subplots(figsize=(10, max(5, 0.42 * len(data) + 1.8)))
+    lo, hi = min(ratio.min(), 1.0) / 1.6, max(ratio.max(), 1.0) * 1.6
+    ax.set_xscale("log")
+    ax.set_xlim(lo, hi)
+    ax.axvspan(1.0, hi, color="#fdf0f0", zorder=0, lw=0)
+    ax.axvline(1.0, color=INK, lw=1.0)
+    ax.text(1.0, 1.0, " MDE = plausible effect", transform=ax.get_xaxis_transform(), va="bottom", ha="left", fontsize=8.5, color=INK)
+    for yi, r, v in zip(y, ratio, data["verdict"]):
+        color = VERDICT_STYLE.get(str(v), (GREY, str(v)))[0]
+        ax.plot([1.0, r], [yi, yi], color=color, lw=1.6, alpha=0.6, zorder=2)
+        ax.scatter([r], [yi], color=color, s=60, zorder=3, edgecolor="white", lw=0.8)
+        ax.text(r * (1.07 if r >= 1 else 1 / 1.07), yi, f"×{r:.2f}", va="center", ha="left" if r >= 1 else "right", fontsize=8, color=color)
+    ax.set_yticks(y, labels, fontsize=9)
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="y", visible=False)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _p: f"{v:g}×"))
+    ax.set_xlabel("MDE at 80% power ÷ plausible effect (log scale)")
+    present = [k for k in VERDICT_STYLE if k in set(data["verdict"])]
+    ax.legend(handles=[Patch(facecolor=VERDICT_STYLE[k][0], label=VERDICT_STYLE[k][1]) for k in present],
+              loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=len(present))
+    _title(ax, "How large an effect could each test detect?",
+           "Values above 1× mean a realistic effect would likely be missed")
+    _save(fig, out_png)
 
 
-def dcc_path(residuals: pd.DataFrame, out_png: Path, event_date: str, pair: tuple[str, str] | None = None, alignment_for=None, pairs: list[tuple[str, str]] | None = None) -> None:
+def dcc_path(residuals: pd.DataFrame, out_png: Path, event_date: str, pair: tuple[str, str] | None = None, alignment_for=None,
+             pairs: list[tuple[str, str]] | None = None, names: dict[str, str] | None = None) -> None:
     """图 5-1：核心资产对的 DCC 条件相关路径。
     Figure 5-1: DCC conditional-correlation path of a core pair.
 
@@ -192,6 +347,7 @@ def dcc_path(residuals: pd.DataFrame, out_png: Path, event_date: str, pair: tupl
         return
     dcc = DccFdrEngine(DccConfig(event_date=event_date))
     rule = alignment_for or (lambda a, b: "overlap2")
+    names = names or {}
     if pair:
         candidates = [pair]
     elif pairs:
@@ -206,15 +362,17 @@ def dcc_path(residuals: pd.DataFrame, out_png: Path, event_date: str, pair: tupl
             rho = dcc.fit_pair(aligned["left"], aligned["right"])[0]
         except Exception:
             continue
-        plt.figure(figsize=(11, 5))
-        plt.plot(aligned.index, rho, label=f"{p[0]}-{p[1]} DCC correlation", linewidth=1.0)
-        plt.axvline(pd.Timestamp(event_date), color="red", linestyle="--", label="MH370 event")
-        plt.axvline(pd.Timestamp(MH17_DATE), color="black", linestyle=":", label="MH17 (confounding)")
-        plt.title(f"Pairwise DCC conditional correlation: {p[0]} - {p[1]} ({rule(p[0], p[1])})")
-        plt.xlabel("Date")
-        plt.ylabel("Conditional correlation")
-        plt.legend()
-        plt.tight_layout()
-        plt.savefig(out_png, dpi=200)
-        plt.close()
+        rho = pd.Series(np.asarray(rho, dtype=float), index=aligned.index)
+        mode = rule(p[0], p[1])
+        mode_text = "contemporaneous returns" if mode == "contemporaneous" else "two-day overlapping returns"
+        a, b = names.get(p[0], p[0]), names.get(p[1], p[1])
+        fig, ax = plt.subplots(figsize=(11, 5.2))
+        ax.plot(rho.index, rho, color=SKY, lw=0.8, label="Daily DCC correlation")
+        ax.plot(rho.index, rho.rolling(21, min_periods=5).mean(), color=NAVY, lw=1.9, label="21-day average")
+        _mark_events(ax, event_date)
+        ax.set_ylabel("Conditional correlation")
+        _title(ax, f"Conditional correlation: {a} – {b}",
+               f"Pairwise DCC-GARCH(1,1) on GARCH standardized residuals ({p[0]} – {p[1]}, {mode_text})")
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=2)
+        _save(fig, out_png)
         return

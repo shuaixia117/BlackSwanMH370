@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 from . import figures
-from .config import CONFIRMATORY_VOL_HORIZON, StudyConfig
+from .config import CONFIRMATORY_VOL_HORIZON, MH17_DATE, StudyConfig
 from .contagion_tests import ContagionConfig, DccConfig, DccFdrEngine, ForbesRigobonEngine
 from .data_alignment import AlignmentConfig, DataAligner
 from .event_study import EventStudyConfig, EventStudyEngine
@@ -252,11 +252,13 @@ class Study:
         # ---- 图 / figures
         t0 = time.time()
         fig = self.out / "figures"
+        names = figures.firm_names(P.companies)
+        mh17_tau = figures.event_time_of(P.companies, cfg.event_date, MH17_DATE)
         jobs = [
             ("figure3_1_data_coverage_heatmap", lambda p: figures.coverage_heatmap(P.companies, p)),
-            ("figure4_1_event_time_caar", lambda p: figures.caar_paths(caar, caar_g, p)),
-            ("figure5_1_core_pair_dcc_path", lambda p: figures.dcc_path(resid, p, cfg.event_date, alignment_for=rule, pairs=core)),
-            ("figure7_1_garch_var_boundary", lambda p: figures.var_boundary(assets, p, garch)),
+            ("figure4_1_event_time_caar", lambda p: figures.caar_paths(caar, caar_g, p, mh17_tau=mh17_tau, confirmatory_end=CONFIRMATORY_VOL_HORIZON)),
+            ("figure5_1_core_pair_dcc_path", lambda p: figures.dcc_path(resid, p, cfg.event_date, alignment_for=rule, pairs=core, names=names)),
+            ("figure7_1_garch_var_boundary", lambda p: figures.var_boundary(assets, p, garch, names=names)),
             ("figure7_2_multilevel_var_coverage", lambda p: figures.var_coverage(tb, p)),
             ("figure8_1_power_mde_forest", lambda p: figures.power_forest(power, p)),
         ]
