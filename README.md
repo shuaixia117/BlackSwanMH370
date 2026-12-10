@@ -373,7 +373,7 @@ BlackSwanMH370/
 | Daily prices of 75 firms and 17 benchmark indices | Yahoo Finance (adjusted close) | Returns, market model, GARCH |
 | Regional FF3/FF5 factors | [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | Factor models for North America, Europe, Japan and Asia Pacific listings |
 | Country factors | [JKP Global Factor Data](https://jkpfactors.com/) (Jensen, Kelly & Pedersen, 2023) | Factor models for China, Malaysia, Korea, Turkey and Thailand listings |
-| Exchange rates | Daily USD rates in `data/fx/` | USD conversion for the factor models |
+| Exchange rates | Yahoo Finance: daily USD rates in `data/fx/` (not recorded separately in the repository) | USD conversion for the factor models |
 
 Thanks to Kenneth R. French and to Theis Jensen, Bryan Kelly and Lasse Pedersen for making their factor data freely available. Third-party data remain subject to their providers' terms of use. Methodological references are listed in [METHODS_en.md](METHODS_en.md#9-references).
 

@@ -373,7 +373,7 @@ BlackSwanMH370/
 | 75 家公司与 17 个基准指数的日度价格 | Yahoo Finance（复权收盘价） | 收益、市场模型、GARCH |
 | 区域 FF3/FF5 因子 | [Kenneth R. French 数据库](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | 北美、欧洲、日本、亚太上市公司的多因子模型 |
 | 国别因子 | [JKP Global Factor Data](https://jkpfactors.com/)（Jensen, Kelly & Pedersen, 2023） | 中国、马来西亚、韩国、土耳其、泰国上市公司的多因子模型 |
-| 汇率 | `data/fx/` 中的美元日度汇率 | 多因子模型的美元换算 |
+| 汇率 | Yahoo Finance：`data/fx/` 中的美元日度汇率（仓库中未单独记录） | 多因子模型的美元换算 |
 
 感谢 Kenneth R. French 以及 Theis Jensen、Bryan Kelly、Lasse Pedersen 公开提供因子数据。第三方数据仍受各提供方的使用条款约束。方法相关的参考文献见 [METHODS_cn.md](METHODS_cn.md) 第 9 节。
 
