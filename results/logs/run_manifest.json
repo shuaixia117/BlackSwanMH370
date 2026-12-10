@@ -26,5 +26,5 @@
     "Figures": 2.2
   },
   "elapsed_seconds": 214.9,
-  "command": "/tmp/claude-0/s/591481307400/scratchpad/venv/bin/python -W ignore -m mh370_study.run_all"
+  "command": "python -W ignore -m mh370_study.run_all"
 }
