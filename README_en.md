@@ -90,7 +90,8 @@ Daily returns are fat-tailed (median kurtosis 7.3), and 58 of 75 firms reject no
 
 - Aggregate-CAR MDEs under ADJ-BMP are 4.7% (long window) and 11.5% (120 post-event days), both above the 3% plausible effect, so these tests are underpowered.
 - MDEs for the exposure gradient and size moderation are 3 to 7 times the plausible effects.
-- The intra-region DCC shift has an MDE of 0.099, below the plausible 0.10, which makes it an informative null.
+- The treated-vs-control volatility DiD has an MDE of 0.25, 2.5 times the plausible 0.10, so its null result is underpowered.
+- DCC shifts (long window, MH17 excluded from the placebo): the cross-region pair AirAsia–Munich Re has an MDE of 0.054, below the plausible 0.10, which makes it an informative null; the intra-region pair China Eastern–Air China has an MDE of 0.100, right at the plausible effect, so it is borderline and classed as underpowered.
 - The 99% Kupiec test has only 0.33 power against a true 1.5% exceedance rate.
 
 ### Ch.9 Overall conclusion

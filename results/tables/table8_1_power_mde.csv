@@ -11,6 +11,7 @@ size_moderation_AVR,size_x_exposure_logAVR120,75.0,-0.08802859176634605,0.107413
 size_contrast_CAR_within_airport,two_sample_t(n=6v7),13.0,-0.10706388946366843,0.06435433250508298,0.1979870781584252,0.03,6.599569271947507,UNDERPOWERED,
 size_contrast_CAR_within_tourism_hotel,two_sample_t(n=8v8),16.0,-0.01405817092523938,0.04092445161614934,0.12329888494466712,0.03,4.109962831488904,UNDERPOWERED,
 aggregate_logAVR_120,one_sample_mean,75.0,-0.1564010360447922,0.033497400046253414,0.09384582081480022,0.1,0.9384582081480022,SIGNIFICANT_EFFECT,tests whether mean idiosyncratic vol amplification != 0
-dcc_shift_intra_region_high_corr,placebo_diff[0670.HK|0753.HK],1231.0,-0.015208547672286743,0.03524045724629355,0.09872914410075806,0.1,0.9872914410075806,INFORMATIVE_NULL,"mode=contemporaneous, placebo windows=872"
-dcc_shift_cross_region_low_corr,placebo_diff[5099.KL|MUV2.DE],1207.0,0.04124215578790318,0.019151389843056806,0.05365425069062679,0.1,0.5365425069062679,SIGNIFICANT_EFFECT,"mode=overlap2, placebo windows=848"
+volatility_DiD_logAVR_120,two_sample_t(n=13v62),75.0,-0.03790079375696609,0.0889857207336628,0.25268117923056366,0.1,2.5268117923056366,UNDERPOWERED,treated minus control; significance from permutation p=0.665
+dcc_shift_intra_region_high_corr,placebo_diff[0670.HK|0753.HK],1231.0,-0.015153160546450328,0.03572210300484858,0.10007851573829263,0.1,1.0007851573829263,UNDERPOWERED,"mode=contemporaneous, placebo windows=837 (MH17 excluded); significance from Ch.5 FDR-adjusted placebo p=0.983"
+dcc_shift_cross_region_low_corr,placebo_diff[5099.KL|MUV2.DE],1207.0,0.04081102969378712,0.019306922169644154,0.05408998775773262,0.1,0.5408998775773262,INFORMATIVE_NULL,"mode=overlap2, placebo windows=812 (MH17 excluded); significance from Ch.5 FDR-adjusted placebo p=0.612"
 VaR_99_coverage,Kupiec(OOS_T=1005),1005.0,0.3047123727512587,,,0.015,,UNDERPOWERED,power to detect true 1.5% vs nominal 1% = 0.33

@@ -168,7 +168,8 @@ def power_forest(power: pd.DataFrame, out_png: Path) -> None:
         plt.plot([min(m, p), max(m, p)], [i, i], color="gray", linewidth=0.8, zorder=1)
     plt.scatter(data["MDE_80pct"], y, color="firebrick", zorder=3, label="MDE@80%")
     plt.scatter(data["plausible"], y, color="steelblue", marker="s", zorder=3, label="Plausible effect")
-    labels = [f"{t} [{e}]" if str(t).startswith("aggregate_CAR") else str(t) for t, e in zip(data["target"], data["estimator"])]
+    dup = data["target"].duplicated(keep=False)
+    labels = [f"{t} [{e}]" if d else str(t) for t, e, d in zip(data["target"], data["estimator"], dup)]
     plt.yticks(y, [lab[:48] for lab in labels], fontsize=7)
     plt.xlabel("Effect size")
     plt.title("Detectability: MDE@80% vs plausible effect")
