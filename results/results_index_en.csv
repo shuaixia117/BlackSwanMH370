@@ -22,11 +22,11 @@ tables/table5_2_dcc_core_pairs.csv,Ch.5,DCC-GARCH tests on core pairs,57
 tables/table5_3_dcc_pre_event_targeting.csv,Ch.5,DCC pre-event correlation targeting,114
 tables/table5_4_fr_mh17_cluster_window.csv,Ch.5,90-day disaster-cluster window spanning MH17,19
 tables/table6_1_idiosyncratic_volatility_avr.csv,Ch.6,Idiosyncratic volatility and AVR,75
-tables/table6_2_volatility_did.csv,Ch.6,Idiosyncratic-volatility DiD test,2
+tables/table6_2_volatility_did.csv,Ch.6,"Idiosyncratic-volatility DiD test (60-day confirmatory; 120-day spans MH17, reference only)",4
 tables/table6_2_volatility_did_sample.csv,Ch.6,DiD sample detail,75
 tables/table6_3_avr_prewindow_robustness.csv,Ch.6,AVR pre-window robustness,4
 tables/table6_4_size_contrast_logavr60.csv,Ch.6,Size contrasts of logAVR60,3
-tables/table6_4_size_interaction_logavr120.csv,Ch.6,Size-interaction regression of logAVR120,10
+tables/table6_4_size_interaction_logavr60.csv,Ch.6,Size-interaction regression of logAVR60,10
 tables/table7_1_garch_convergence.csv,Ch.7,GARCH convergence by distribution,225
 tables/table7_1_garch_oos_refits.csv,Ch.7,GARCH out-of-sample refits,3569
 tables/table7_1_garch_parameters.csv,Ch.7,GARCH parameters and distribution choice,75

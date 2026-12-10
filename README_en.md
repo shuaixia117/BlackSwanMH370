@@ -12,7 +12,7 @@ Malaysia Airlines flight MH370 disappeared on 8 March 2014. Using 10 March 2014,
 - Do standard GARCH-VaR models cover tail risk?
 - Does the sample have enough statistical power to detect plausibly sized effects?
 
-The sample runs from 2012-01-03 to 2016-12-30. The MH17 crash of 2014-07-17, a second disaster for the same airline, is treated as a confounding event: it is excluded from all placebo sampling, and confirmatory windows are limited to +60 trading days.
+The sample runs from 2012-01-03 to 2016-12-30. The MH17 crash of 2014-07-17, a second disaster for the same airline, is treated as a confounding event: it is excluded from all placebo sampling, and confirmatory windows are limited to +60 trading days. MH17 falls about 87–90 trading days after the event, so the 120-day windows span it and are reported for reference only.
 
 ## 2. Data
 
@@ -62,7 +62,7 @@ Daily returns are fat-tailed (median kurtosis 7.3), and 58 of 75 firms reject no
   - It is significant before correcting for cross-sectional correlation (Plain-CS p=0.023, BMP p=0.038);
   - It is not significant after the correction (**ADJ-BMP p=0.203**). The MDE is 4.7%, so the test is underpowered for a 3% effect.
 - There is no detectable reaction in the short windows ([−1,+1] to [−5,+5]).
-- The 120-day post-event CAR is −5.94%, also insignificant under ADJ-BMP (p=0.156).
+- The 120-day post-event CAR is −5.94%, also insignificant under ADJ-BMP (p=0.156); this window spans MH17 and is for reference only.
 - Firm-level FDR rejections are zero in every window.
 - The exposure-gradient slope is 0.007 (p=0.73); size contrasts and channel effects are insignificant.
 - Alternative estimation windows give long-window CARs of −3.0% and −2.7%, the same direction as the main result.
@@ -76,8 +76,8 @@ Daily returns are fat-tailed (median kurtosis 7.3), and 58 of 75 firms reject no
 
 ### Ch.6 Volatility
 
-- Idiosyncratic volatility over the 120 post-event days falls relative to the pre-event baseline: mean logAVR is **−0.156** (t≈−4.7), and only 25% of firms have AVR > 1. Shorter pre-windows shrink the decline to between −0.06 and −0.14, so this reflects a high-volatility baseline in late 2013 rather than an event effect.
-- The treated (13 high-exposure airlines) minus control DiD is **−0.038** (permutation p=0.665), and the market-relative DiD is 0.130 (p=0.175). There is no MH370-specific volatility amplification.
+- Idiosyncratic volatility over the confirmatory window of 60 post-event days falls relative to the pre-event baseline: mean logAVR is **−0.154** (t≈−4.2), and only 28% of firms have AVR > 1. Shorter pre-windows shrink the decline to between −0.06 and −0.14, so this reflects a high-volatility baseline in late 2013 rather than an event effect. The 120-day window, which spans MH17, gives the same picture (−0.156, 25%).
+- Over [+1,+60], the treated (13 high-exposure airlines) minus control DiD is **−0.091** (permutation p=0.343), and the market-relative DiD is 0.035 (p=0.732). There is no MH370-specific volatility amplification. The 120-day reference window gives −0.038 (p=0.665) and 0.130 (p=0.175).
 - Size contrasts and interactions are insignificant.
 
 ### Ch.7 Tail risk
@@ -90,7 +90,7 @@ Daily returns are fat-tailed (median kurtosis 7.3), and 58 of 75 firms reject no
 
 - Aggregate-CAR MDEs under ADJ-BMP are 4.7% (long window) and 11.5% (120 post-event days), both above the 3% plausible effect, so these tests are underpowered.
 - MDEs for the exposure gradient and size moderation are 3 to 7 times the plausible effects.
-- The treated-vs-control volatility DiD has an MDE of 0.25, 2.5 times the plausible 0.10, so its null result is underpowered.
+- The treated-vs-control volatility DiD (60-day window) has an MDE of 0.27, 2.7 times the plausible 0.10, so its null result is underpowered.
 - DCC shifts (long window, MH17 excluded from the placebo): the cross-region pair AirAsia–Munich Re has an MDE of 0.054, below the plausible 0.10, which makes it an informative null; the intra-region pair China Eastern–Air China has an MDE of 0.100, right at the plausible effect, so it is borderline and classed as underpowered.
 - The 99% Kupiec test has only 0.33 power against a true 1.5% exceedance rate.
 

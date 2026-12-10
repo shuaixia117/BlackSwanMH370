@@ -1,3 +1,5 @@
-outcome,n_treated,n_control,mean_treated,mean_control,DiD_treated_minus_control,perm_p
-idiosyncratic_logAVR_DiD,13,62,-0.1877323588838842,-0.14983156512691811,-0.03790079375696609,0.6649
-market_relative_logAVR_DiD,13,62,0.20413436275734073,0.0736488937687906,0.13048546898855012,0.1746
+outcome,post_window,Window_Status,n_treated,n_control,mean_treated,mean_control,DiD_treated_minus_control,perm_p
+idiosyncratic_logAVR60_DiD,"[+1,+60]",confirmatory,13,62,-0.2290238906351901,-0.13763240176493735,-0.09139148887025275,0.3425
+market_relative_logAVR60_DiD,"[+1,+60]",confirmatory,13,62,0.07272304129166048,0.03811604811015546,0.034606993181505015,0.7322
+idiosyncratic_logAVR120_DiD,"[+1,+120]",spans_MH17_reference_only,13,62,-0.1877323588838842,-0.14983156512691811,-0.03790079375696609,0.6649
+market_relative_logAVR120_DiD,"[+1,+120]",spans_MH17_reference_only,13,62,0.20413436275734073,0.0736488937687906,0.13048546898855012,0.1746
