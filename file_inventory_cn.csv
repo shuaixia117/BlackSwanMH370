@@ -1,11 +1,15 @@
 ﻿路径,类别,说明
+.github/workflows/tests.yml,根目录,GitHub Actions 工作流：每次推送自动运行单元测试
 .gitignore,根目录,Git 忽略规则
+CITATION.cff,根目录,引用信息（生成“Cite this repository”按钮）
+LICENSE,根目录,MIT 许可证，适用于代码与文档，不含数据
 METHODS_cn.md,根目录,方法与模型说明（中文）
 METHODS_en.md,根目录,方法与模型说明（英文）
 README.md,根目录,项目说明（英文，仓库首页）
 README_cn.md,根目录,项目说明（中文）
 assets/banner_cn.svg,素材,README 横幅图（中文），曲线为图 4-1 的全样本 CAAR
 assets/banner_en.svg,素材,README 横幅图（英文），曲线为图 4-1 的全样本 CAAR
+assets/social_preview.png,素材,社交预览图（1280×640），需在 GitHub 仓库设置中上传
 data/factors/french/Asia_Pacific_FF3_daily_decimal.csv,数据,Kenneth French Asia Pacific 区域 FF3 日度因子（小数）
 data/factors/french/Asia_Pacific_FF5_daily_decimal.csv,数据,Kenneth French Asia Pacific 区域 FF5 日度因子（小数）
 data/factors/french/Developed_FF3_daily_decimal.csv,数据,Kenneth French Developed 区域 FF3 日度因子（小数）（仅供参考，代码未使用）

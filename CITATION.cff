@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+type: software
+title: "MH370 as a Black Swan: How an Aviation Disaster Hit Global Capital Markets"
+abstract: >-
+  An event study of how the disappearance of Malaysia Airlines flight MH370
+  (8 March 2014) affected 75 listed firms in 23 countries and territories:
+  CAR tests with a cross-sectional correlation correction, DCC-GARCH and
+  Forbes-Rigobon contagion tests, a volatility difference-in-differences,
+  GARCH-VaR backtests and a statistical power analysis.
+authors:
+  - alias: shuaixia117
+repository-code: "https://github.com/shuaixia117/BlackSwanMH370"
+license: MIT
+keywords:
+  - event study
+  - financial econometrics
+  - contagion
+  - DCC-GARCH
+  - value at risk
+  - MH370

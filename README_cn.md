@@ -7,7 +7,8 @@
   <img src="https://img.shields.io/badge/pandas-3.0-150458?logo=pandas&logoColor=white" alt="pandas"/>
   <img src="https://img.shields.io/badge/statsmodels-0.15-4B8BBE" alt="statsmodels"/>
   <img src="https://img.shields.io/badge/arch-8.0-6f42c1" alt="arch"/>
-  <img src="https://img.shields.io/badge/tests-55%20passed-2ea44f" alt="55 个测试通过"/>
+  <a href="https://github.com/shuaixia117/BlackSwanMH370/actions/workflows/tests.yml"><img src="https://github.com/shuaixia117/BlackSwanMH370/actions/workflows/tests.yml/badge.svg" alt="tests"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"/></a>
   <img src="https://img.shields.io/badge/reproducible-one%20command-ff6b6b" alt="一条命令复现"/>
 </p>
 
@@ -30,6 +31,8 @@
 7. [局限](#局限)
 8. [快速开始](#快速开始)
 9. [项目结构](#项目结构)
+10. [数据来源与致谢](#数据来源与致谢)
+11. [引用](#引用) · [许可证](#许可证)
 
 </details>
 
@@ -318,7 +321,10 @@ BlackSwanMH370/
 ├── METHODS_en.md / METHODS_cn.md 方法与模型说明
 ├── file_inventory_en.csv / _cn.csv  全部文件清单
 ├── requirements.txt
-├── assets/                       README 横幅图
+├── LICENSE                       MIT 许可证（代码与文档）
+├── CITATION.cff                  引用信息
+├── .github/workflows/tests.yml   CI：每次推送自动运行单元测试
+├── assets/                       README 横幅图与社交预览图
 ├── mh370_study/                  分析代码（注释为中英对照）
 │   ├── config.py                 参数与路径
 │   ├── stats_utils.py            公共统计函数
@@ -359,3 +365,31 @@ BlackSwanMH370/
 - **说明类文件**：中文版以 `_cn` 结尾，英文版以 `_en` 结尾（英文 README 为 `README.md`）。
 
 </details>
+
+## 数据来源与致谢
+
+| 数据 | 来源 | 用途 |
+|---|---|---|
+| 75 家公司与 17 个基准指数的日度价格 | Yahoo Finance（复权收盘价） | 收益、市场模型、GARCH |
+| 区域 FF3/FF5 因子 | [Kenneth R. French 数据库](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | 北美、欧洲、日本、亚太上市公司的多因子模型 |
+| 国别因子 | [JKP Global Factor Data](https://jkpfactors.com/)（Jensen, Kelly & Pedersen, 2023） | 中国、马来西亚、韩国、土耳其、泰国上市公司的多因子模型 |
+| 汇率 | `data/fx/` 中的美元日度汇率 | 多因子模型的美元换算 |
+
+感谢 Kenneth R. French 以及 Theis Jensen、Bryan Kelly、Lasse Pedersen 公开提供因子数据。第三方数据仍受各提供方的使用条款约束。方法相关的参考文献见 [METHODS_cn.md](METHODS_cn.md) 第 9 节。
+
+## 引用
+
+GitHub 会根据 [`CITATION.cff`](CITATION.cff) 在页面右侧显示 **Cite this repository** 按钮。BibTeX 格式：
+
+```bibtex
+@software{blackswanmh370,
+  author = {shuaixia117},
+  title  = {MH370 as a Black Swan: How an Aviation Disaster Hit Global Capital Markets},
+  year   = {2026},
+  url    = {https://github.com/shuaixia117/BlackSwanMH370}
+}
+```
+
+## 许可证
+
+代码与文档以 [MIT 许可证](LICENSE) 发布；`data/` 中的数据不在此范围内（见上文）。

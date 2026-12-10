@@ -7,7 +7,8 @@
   <img src="https://img.shields.io/badge/pandas-3.0-150458?logo=pandas&logoColor=white" alt="pandas"/>
   <img src="https://img.shields.io/badge/statsmodels-0.15-4B8BBE" alt="statsmodels"/>
   <img src="https://img.shields.io/badge/arch-8.0-6f42c1" alt="arch"/>
-  <img src="https://img.shields.io/badge/tests-55%20passed-2ea44f" alt="55 tests passed"/>
+  <a href="https://github.com/shuaixia117/BlackSwanMH370/actions/workflows/tests.yml"><img src="https://github.com/shuaixia117/BlackSwanMH370/actions/workflows/tests.yml/badge.svg" alt="tests"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"/></a>
   <img src="https://img.shields.io/badge/reproducible-one%20command-ff6b6b" alt="reproducible with one command"/>
 </p>
 
@@ -30,6 +31,8 @@
 7. [Limitations](#limitations)
 8. [Quick start](#quick-start)
 9. [Project structure](#project-structure)
+10. [Data sources and acknowledgements](#data-sources-and-acknowledgements)
+11. [Citation](#citation) · [License](#license)
 
 </details>
 
@@ -318,7 +321,10 @@ BlackSwanMH370/
 ├── METHODS_en.md / METHODS_cn.md methods and models
 ├── file_inventory_en.csv / _cn.csv  inventory of all files
 ├── requirements.txt
-├── assets/                       README banners
+├── LICENSE                       MIT license (code and documentation)
+├── CITATION.cff                  citation metadata
+├── .github/workflows/tests.yml   CI: runs the unit tests on every push
+├── assets/                       README banners and social preview image
 ├── mh370_study/                  analysis code (bilingual comments)
 │   ├── config.py                 parameters and paths
 │   ├── stats_utils.py            shared statistics
@@ -359,3 +365,31 @@ BlackSwanMH370/
 - **Documentation:** Chinese versions end in `_cn`; English versions end in `_en` (the English README is `README.md`).
 
 </details>
+
+## Data sources and acknowledgements
+
+| Data | Source | Used for |
+|---|---|---|
+| Daily prices of 75 firms and 17 benchmark indices | Yahoo Finance (adjusted close) | Returns, market model, GARCH |
+| Regional FF3/FF5 factors | [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | Factor models for North America, Europe, Japan and Asia Pacific listings |
+| Country factors | [JKP Global Factor Data](https://jkpfactors.com/) (Jensen, Kelly & Pedersen, 2023) | Factor models for China, Malaysia, Korea, Turkey and Thailand listings |
+| Exchange rates | Daily USD rates in `data/fx/` | USD conversion for the factor models |
+
+Thanks to Kenneth R. French and to Theis Jensen, Bryan Kelly and Lasse Pedersen for making their factor data freely available. Third-party data remain subject to their providers' terms of use. Methodological references are listed in [METHODS_en.md](METHODS_en.md#9-references).
+
+## Citation
+
+GitHub shows a **Cite this repository** button generated from [`CITATION.cff`](CITATION.cff). In BibTeX:
+
+```bibtex
+@software{blackswanmh370,
+  author = {shuaixia117},
+  title  = {MH370 as a Black Swan: How an Aviation Disaster Hit Global Capital Markets},
+  year   = {2026},
+  url    = {https://github.com/shuaixia117/BlackSwanMH370}
+}
+```
+
+## License
+
+Code and documentation are released under the [MIT License](LICENSE). The data in `data/` are not covered by it (see above).
