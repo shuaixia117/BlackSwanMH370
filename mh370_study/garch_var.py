@@ -287,11 +287,6 @@ class GarchVarEngine:
                     var_paths[a][pos] = -(mu_dec + sigma * qa)
         return var_paths, std_resid_oos, x_original.index[burn:], [dict(r) for r in refit_rows]
 
-    def _rolling_oos_var(self, returns_decimal: pd.Series, alpha_tail: float):
-        """单一尾部概率的样本外 VaR / Out-of-sample VaR for a single tail probability."""
-        paths, resid, idx, _ = self._rolling_oos_forecasts(returns_decimal, (alpha_tail,))
-        return paths[alpha_tail], resid, idx
-
     # ---------------------------------------------------------- 表格 / tables
     def multilevel_backtest(self, returns: pd.DataFrame) -> pd.DataFrame:
         """表 7-3：逐资产样本外多水平多项式回测 / Table 7-3: per-asset out-of-sample multinomial backtest."""

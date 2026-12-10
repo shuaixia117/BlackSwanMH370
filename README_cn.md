@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <b>中文</b> · <a href="METHODS_cn.md">方法与模型</a> · <a href="results/results_index_cn.csv">结果表索引</a>
+  <a href="README.md">English</a> · <b>中文</b> · <a href="docs/METHODS_cn.md">方法与模型</a> · <a href="results/results_index_cn.csv">结果表索引</a>
 </p>
 
 > [!IMPORTANT]
@@ -152,7 +152,7 @@ flowchart LR
 - **功效判定**：显著的效应直接报告；不显著时比较 MDE 与合理效应量，区分“有信息的零结果”和“功效不足”。
 - **可复现**：统一随机种子 3702014，各检验使用相互独立的随机数流；依赖版本锁定在 `requirements.txt`。
 
-完整公式与参数见 [METHODS_cn.md](METHODS_cn.md)。
+完整公式与参数见 [METHODS_cn.md](docs/METHODS_cn.md)。
 
 </details>
 
@@ -318,13 +318,14 @@ python -m pytest -q
 BlackSwanMH370/
 ├── README.md                     项目说明（英文，仓库首页）
 ├── README_cn.md                  项目说明（中文）
-├── METHODS_en.md / METHODS_cn.md 方法与模型说明
-├── file_inventory_en.csv / _cn.csv  全部文件清单
 ├── requirements.txt
 ├── LICENSE                       MIT 许可证（代码与文档）
 ├── CITATION.cff                  引用信息
 ├── .github/workflows/tests.yml   CI：每次推送自动运行单元测试
 ├── assets/                       README 横幅图与社交预览图
+├── docs/
+│   ├── METHODS_en.md / _cn.md    方法与模型说明
+│   └── file_inventory_en.csv / _cn.csv  全部文件清单
 ├── mh370_study/                  分析代码（注释为中英对照）
 │   ├── config.py                 参数与路径
 │   ├── stats_utils.py            公共统计函数
@@ -339,11 +340,11 @@ BlackSwanMH370/
 │   ├── figures.py                图形
 │   └── run_all.py                一键运行
 ├── data/
-│   ├── metadata/                 样本清单、配对表、基准清单、因子区域映射
+│   ├── metadata/                 样本清单、基准配对表、基准清单
 │   ├── prices/companies/         75 家公司日度价格
 │   ├── prices/benchmarks/        17 个基准指数
-│   ├── factors/french/           French 区域因子
-│   ├── factors/jkp/              JKP 国别因子
+│   ├── factors/french/           French 区域 FF3/FF5 因子
+│   ├── factors/jkp/              JKP 国别 FF3/FF5 因子
 │   └── fx/                       汇率
 ├── results/
 │   ├── results_index_en.csv / _cn.csv  结果表索引
@@ -360,9 +361,9 @@ BlackSwanMH370/
 
 - **公司价格文件**：`<代码>_<公司名>.csv`，代码中的“.”替换为“_”，例如 `0753_HK_Air_China.csv`。
 - **基准指数文件**：`<指数代码>_<指数名>.csv`，例如 `HSI_Hang_Seng_Index.csv`。
-- **因子文件**：`<区域>_<FF3|FF5>_daily_decimal.csv`；JKP 单因子文件为 `JKP_<国家>_<主题>_daily_vw_cap.csv`（与 French Developed 文件一样仅供参考，代码未读取）。
+- **因子文件**：`<区域>_<FF3|FF5>_daily_decimal.csv`；JKP 文件为 `JKP_<国家>_<FF3|FF5>_daily_decimal.csv`，例如 `JKP_mys_FF3_daily_decimal.csv`。
 - **结果表**：以论文表号或章节开头，例如 `table4_1_…`、`ch5_…`、`appendix_…`。
-- **说明类文件**：中文版以 `_cn` 结尾，英文版以 `_en` 结尾（英文 README 为 `README.md`）。
+- **说明类文件**：放在 `docs/` 下，中文版以 `_cn` 结尾，英文版以 `_en` 结尾（两份 README 留在根目录，英文版为 `README.md`）。
 
 </details>
 
@@ -375,7 +376,7 @@ BlackSwanMH370/
 | 国别因子 | [JKP Global Factor Data](https://jkpfactors.com/)（Jensen, Kelly & Pedersen, 2023） | 中国、马来西亚、韩国、土耳其、泰国上市公司的多因子模型 |
 | 汇率 | Yahoo Finance：`data/fx/` 中的美元日度汇率（仓库中未单独记录） | 多因子模型的美元换算 |
 
-感谢 Kenneth R. French 以及 Theis Jensen、Bryan Kelly、Lasse Pedersen 公开提供因子数据。第三方数据仍受各提供方的使用条款约束。方法相关的参考文献见 [METHODS_cn.md](METHODS_cn.md) 第 9 节。
+感谢 Kenneth R. French 以及 Theis Jensen、Bryan Kelly、Lasse Pedersen 公开提供因子数据。第三方数据仍受各提供方的使用条款约束。方法相关的参考文献见 [docs/METHODS_cn.md](docs/METHODS_cn.md) 第 9 节。
 
 ## 引用
 

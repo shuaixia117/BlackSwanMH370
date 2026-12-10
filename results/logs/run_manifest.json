@@ -16,15 +16,15 @@
   "random_seed": 3702014,
   "timings_seconds": {
     "Ch.3 data diagnostics": 1.0,
-    "Ch.4 event study": 1.7,
-    "Ch.6 volatility": 1.1,
-    "Ch.7 GARCH-VaR": 205.0,
-    "Ch.5 contagion tests": 6.2,
-    "Robustness checks": 3.5,
-    "Table 4-4 multi-factor": 4.3,
+    "Ch.4 event study": 1.9,
+    "Ch.6 volatility": 1.2,
+    "Ch.7 GARCH-VaR": 212.2,
+    "Ch.5 contagion tests": 6.0,
+    "Robustness checks": 2.8,
+    "Table 4-4 multi-factor": 4.0,
     "Ch.8-9 power and summary": 0.3,
-    "Figures": 3.1
+    "Figures": 2.7
   },
-  "elapsed_seconds": 226.2,
+  "elapsed_seconds": 232.2,
   "command": "python -W ignore -m mh370_study.run_all"
 }

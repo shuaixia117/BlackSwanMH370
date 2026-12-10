@@ -15,8 +15,6 @@ EVENT_DATE = "2014-03-10"
 # 混淆事件：MH17 于 2014-07-17 被击落，从安慰剂抽样中屏蔽
 # Confounding event: MH17 was shot down on 2014-07-17; excluded from placebo sampling
 MH17_DATE = "2014-07-17"
-SAMPLE_START = "2012-01-03"
-SAMPLE_END = "2016-12-30"
 RANDOM_SEED = 3702014
 # 确认性窗口最长到事件后 +60 个交易日（MH17 约在 +87~+90 日）；波动率主检验用 [+1,+60]，
 # [+1,+120] 跨越 MH17，仅供参考

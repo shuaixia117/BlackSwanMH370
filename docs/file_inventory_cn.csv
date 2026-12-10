@@ -3,8 +3,6 @@
 .gitignore,根目录,Git 忽略规则
 CITATION.cff,根目录,引用信息（生成“Cite this repository”按钮）
 LICENSE,根目录,MIT 许可证，适用于代码与文档，不含数据
-METHODS_cn.md,根目录,方法与模型说明（中文）
-METHODS_en.md,根目录,方法与模型说明（英文）
 README.md,根目录,项目说明（英文，仓库首页）
 README_cn.md,根目录,项目说明（中文）
 assets/banner_cn.svg,素材,README 横幅图（中文），曲线为图 4-1 的全样本 CAAR
@@ -12,8 +10,6 @@ assets/banner_en.svg,素材,README 横幅图（英文），曲线为图 4-1 的�
 assets/social_preview.png,素材,社交预览图（1280×640），需在 GitHub 仓库设置中上传
 data/factors/french/Asia_Pacific_FF3_daily_decimal.csv,数据,Kenneth French Asia Pacific 区域 FF3 日度因子（小数）
 data/factors/french/Asia_Pacific_FF5_daily_decimal.csv,数据,Kenneth French Asia Pacific 区域 FF5 日度因子（小数）
-data/factors/french/Developed_FF3_daily_decimal.csv,数据,Kenneth French Developed 区域 FF3 日度因子（小数）（仅供参考，代码未使用）
-data/factors/french/Developed_FF5_daily_decimal.csv,数据,Kenneth French Developed 区域 FF5 日度因子（小数）（仅供参考，代码未使用）
 data/factors/french/Europe_FF3_daily_decimal.csv,数据,Kenneth French Europe 区域 FF3 日度因子（小数）
 data/factors/french/Europe_FF5_daily_decimal.csv,数据,Kenneth French Europe 区域 FF5 日度因子（小数）
 data/factors/french/Japan_FF3_daily_decimal.csv,数据,Kenneth French Japan 区域 FF3 日度因子（小数）
@@ -22,61 +18,35 @@ data/factors/french/North_America_FF3_daily_decimal.csv,数据,Kenneth French No
 data/factors/french/North_America_FF5_daily_decimal.csv,数据,Kenneth French North America 区域 FF5 日度因子（小数）
 data/factors/jkp/JKP_chn_FF3_daily_decimal.csv,数据,JKP 中国 China FF3 合成因子总表（含 RF）
 data/factors/jkp/JKP_chn_FF5_daily_decimal.csv,数据,JKP 中国 China FF5 合成因子总表（含 RF）
-data/factors/jkp/JKP_chn_investment_daily_vw_cap.csv,数据,JKP 中国 China 投资因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_chn_mkt_daily_vw_cap.csv,数据,JKP 中国 China 市场因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_chn_profitability_daily_vw_cap.csv,数据,JKP 中国 China 盈利因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_chn_size_daily_vw_cap.csv,数据,JKP 中国 China 规模因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_chn_value_daily_vw_cap.csv,数据,JKP 中国 China 价值因子（市值加权）（仅供参考，代码未使用）
 data/factors/jkp/JKP_kor_FF3_daily_decimal.csv,数据,JKP 韩国 South Korea FF3 合成因子总表（含 RF）
 data/factors/jkp/JKP_kor_FF5_daily_decimal.csv,数据,JKP 韩国 South Korea FF5 合成因子总表（含 RF）
-data/factors/jkp/JKP_kor_investment_daily_vw_cap.csv,数据,JKP 韩国 South Korea 投资因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_kor_mkt_daily_vw_cap.csv,数据,JKP 韩国 South Korea 市场因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_kor_profitability_daily_vw_cap.csv,数据,JKP 韩国 South Korea 盈利因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_kor_size_daily_vw_cap.csv,数据,JKP 韩国 South Korea 规模因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_kor_value_daily_vw_cap.csv,数据,JKP 韩国 South Korea 价值因子（市值加权）（仅供参考，代码未使用）
 data/factors/jkp/JKP_mys_FF3_daily_decimal.csv,数据,JKP 马来西亚 Malaysia FF3 合成因子总表（含 RF）
 data/factors/jkp/JKP_mys_FF5_daily_decimal.csv,数据,JKP 马来西亚 Malaysia FF5 合成因子总表（含 RF）
-data/factors/jkp/JKP_mys_investment_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 投资因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_mys_mkt_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 市场因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_mys_profitability_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 盈利因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_mys_size_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 规模因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_mys_value_daily_vw_cap.csv,数据,JKP 马来西亚 Malaysia 价值因子（市值加权）（仅供参考，代码未使用）
 data/factors/jkp/JKP_tha_FF3_daily_decimal.csv,数据,JKP 泰国 Thailand FF3 合成因子总表（含 RF）
 data/factors/jkp/JKP_tha_FF5_daily_decimal.csv,数据,JKP 泰国 Thailand FF5 合成因子总表（含 RF）
-data/factors/jkp/JKP_tha_investment_daily_vw_cap.csv,数据,JKP 泰国 Thailand 投资因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_tha_mkt_daily_vw_cap.csv,数据,JKP 泰国 Thailand 市场因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_tha_profitability_daily_vw_cap.csv,数据,JKP 泰国 Thailand 盈利因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_tha_size_daily_vw_cap.csv,数据,JKP 泰国 Thailand 规模因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_tha_value_daily_vw_cap.csv,数据,JKP 泰国 Thailand 价值因子（市值加权）（仅供参考，代码未使用）
 data/factors/jkp/JKP_tur_FF3_daily_decimal.csv,数据,JKP 土耳其 Turkey FF3 合成因子总表（含 RF）
 data/factors/jkp/JKP_tur_FF5_daily_decimal.csv,数据,JKP 土耳其 Turkey FF5 合成因子总表（含 RF）
-data/factors/jkp/JKP_tur_investment_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 投资因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_tur_mkt_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 市场因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_tur_profitability_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 盈利因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_tur_size_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 规模因子（市值加权）（仅供参考，代码未使用）
-data/factors/jkp/JKP_tur_value_daily_vw_cap.csv,数据,JKP 土耳其 Turkey 价值因子（市值加权）（仅供参考，代码未使用）
 data/fx/usd_per_local_currency.csv,数据,美元兑各本币日度汇率
 data/metadata/benchmark_sample.csv,数据,本地市场基准清单（17 个）
-data/metadata/company_benchmark_pairing.csv,数据,公司—本地基准配对表
+data/metadata/company_benchmark_pairing.csv,数据,公司—基准配对表（按上市市场匹配基准）
 data/metadata/company_sample.csv,数据,样本公司清单（75 家，含行业、规模、暴露分组）——总表
-data/metadata/factor_region_map.csv,数据,公司因子区域映射（results/tables/ch4_ff_factor_region_assignment.csv 的副本，仅供参考；代码会重新计算）
-data/prices/benchmarks/000001_SS_Shanghai_Composite_Index.csv,数据,基准指数日度价格：SS Shanghai Composite Index
-data/prices/benchmarks/ATX_Austrian_Traded_Index.csv,数据,基准指数日度价格：Austrian Traded Index
-data/prices/benchmarks/AXJO_SP_ASX_200.csv,数据,基准指数日度价格：SP ASX 200
-data/prices/benchmarks/FTSE_FTSE_100.csv,数据,基准指数日度价格：FTSE 100
-data/prices/benchmarks/GSPC_SP_500.csv,数据,基准指数日度价格：SP 500
-data/prices/benchmarks/GSPTSE_SP_TSX_Composite.csv,数据,基准指数日度价格：SP TSX Composite
-data/prices/benchmarks/HSI_Hang_Seng_Index.csv,数据,基准指数日度价格：Hang Seng Index
-data/prices/benchmarks/KLSE_FTSE_Bursa_Malaysia_KLCI.csv,数据,基准指数日度价格：FTSE Bursa Malaysia KLCI
-data/prices/benchmarks/KS11_KOSPI.csv,数据,基准指数日度价格：KOSPI
-data/prices/benchmarks/N225_Nikkei_225.csv,数据,基准指数日度价格：Nikkei 225
-data/prices/benchmarks/NZ50_SP_NZX_50.csv,数据,基准指数日度价格：SP NZX 50
-data/prices/benchmarks/OSEBX_OL_Oslo_Benchmark_Index.csv,数据,基准指数日度价格：OL Oslo Benchmark Index
-data/prices/benchmarks/SET_BK_SET_Index.csv,数据,基准指数日度价格：BK SET Index
-data/prices/benchmarks/SSMI_Swiss_Market_Index.csv,数据,基准指数日度价格：Swiss Market Index
-data/prices/benchmarks/STI_Straits_Times_Index.csv,数据,基准指数日度价格：Straits Times Index
-data/prices/benchmarks/STOXX_STOXX_Europe_600.csv,数据,基准指数日度价格：STOXX Europe 600
-data/prices/benchmarks/XU100_BIST_100.csv,数据,基准指数日度价格：BIST 100
+data/prices/benchmarks/000001_SS_Shanghai_Composite_Index.csv,数据,基准指数日度价格：Shanghai Composite Index（000001.SS）
+data/prices/benchmarks/ATX_Austrian_Traded_Index.csv,数据,基准指数日度价格：Austrian Traded Index（^ATX）
+data/prices/benchmarks/AXJO_SP_ASX_200.csv,数据,基准指数日度价格：S&P/ASX 200（^AXJO）
+data/prices/benchmarks/FTSE_FTSE_100.csv,数据,基准指数日度价格：FTSE 100（^FTSE）
+data/prices/benchmarks/GSPC_SP_500.csv,数据,基准指数日度价格：S&P 500（^GSPC）
+data/prices/benchmarks/GSPTSE_SP_TSX_Composite.csv,数据,基准指数日度价格：S&P/TSX Composite（^GSPTSE）
+data/prices/benchmarks/HSI_Hang_Seng_Index.csv,数据,基准指数日度价格：Hang Seng Index（^HSI）
+data/prices/benchmarks/KLSE_FTSE_Bursa_Malaysia_KLCI.csv,数据,基准指数日度价格：FTSE Bursa Malaysia KLCI（^KLSE）
+data/prices/benchmarks/KS11_KOSPI.csv,数据,基准指数日度价格：KOSPI（^KS11）
+data/prices/benchmarks/N225_Nikkei_225.csv,数据,基准指数日度价格：Nikkei 225（^N225）
+data/prices/benchmarks/NZ50_SP_NZX_50.csv,数据,基准指数日度价格：S&P/NZX 50（^NZ50）
+data/prices/benchmarks/OSEBX_OL_Oslo_Benchmark_Index.csv,数据,基准指数日度价格：Oslo Benchmark Index（OSEBX.OL）
+data/prices/benchmarks/SET_BK_SET_Index.csv,数据,基准指数日度价格：SET Index（^SET.BK）
+data/prices/benchmarks/SSMI_Swiss_Market_Index.csv,数据,基准指数日度价格：Swiss Market Index（^SSMI）
+data/prices/benchmarks/STI_Straits_Times_Index.csv,数据,基准指数日度价格：Straits Times Index（^STI）
+data/prices/benchmarks/STOXX_STOXX_Europe_600.csv,数据,基准指数日度价格：STOXX Europe 600（^STOXX）
+data/prices/benchmarks/XU100_BIST_100.csv,数据,基准指数日度价格：BIST 100（XU100.IS）
 data/prices/companies/003490_KS_Korean_Air.csv,数据,公司日度价格：Korean Air（003490.KS，South Korea，航空）
 data/prices/companies/0069_HK_Shangri-La_Asia.csv,数据,公司日度价格：Shangri-La Asia（0069.HK，Hong Kong，酒店旅游）
 data/prices/companies/020560_KS_Asiana_Airlines.csv,数据,公司日度价格：Asiana Airlines（020560.KS，South Korea，航空）
@@ -152,8 +122,10 @@ data/prices/companies/TUI1_DE_TUI.csv,数据,公司日度价格：TUI（TUI1.DE�
 data/prices/companies/TZOO_Travelzoo.csv,数据,公司日度价格：Travelzoo（TZOO，United States，酒店旅游）
 data/prices/companies/UAL_United_Airlines.csv,数据,公司日度价格：United Airlines（UAL，United States，航空）
 data/prices/companies/WEB_AX_Webjet.csv,数据,公司日度价格：Webjet（WEB.AX，Australia，酒店旅游）
-file_inventory_cn.csv,根目录,全部文件清单（中文）
-file_inventory_en.csv,根目录,全部文件清单（英文）
+docs/METHODS_cn.md,说明文档,方法与模型说明（中文）
+docs/METHODS_en.md,说明文档,方法与模型说明（英文）
+docs/file_inventory_cn.csv,说明文档,全部文件清单（中文）
+docs/file_inventory_en.csv,说明文档,全部文件清单（英文）
 mh370_study/__init__.py,代码,包说明与模块索引
 mh370_study/config.py,代码,全局参数与数据路径
 mh370_study/contagion_tests.py,代码,第5章：DCC-GARCH 与 Forbes-Rigobon 传染检验

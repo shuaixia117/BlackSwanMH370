@@ -3,8 +3,6 @@ path,category,description
 .gitignore,root,Git ignore rules
 CITATION.cff,root,"Citation metadata (drives the ""Cite this repository"" button)"
 LICENSE,root,MIT license for code and documentation; data excluded
-METHODS_cn.md,root,Methods and models (Chinese)
-METHODS_en.md,root,Methods and models (English)
 README.md,root,Project description (English; repository homepage)
 README_cn.md,root,Project description (Chinese)
 assets/banner_cn.svg,assets,README banner (Chinese); the curve is the Fig. 4-1 all-firm CAAR
@@ -12,8 +10,6 @@ assets/banner_en.svg,assets,README banner (English); the curve is the Fig. 4-1 a
 assets/social_preview.png,assets,Social preview image (1280×640) to upload in the GitHub repository settings
 data/factors/french/Asia_Pacific_FF3_daily_decimal.csv,data,Kenneth French Asia Pacific FF3 daily factors (decimal)
 data/factors/french/Asia_Pacific_FF5_daily_decimal.csv,data,Kenneth French Asia Pacific FF5 daily factors (decimal)
-data/factors/french/Developed_FF3_daily_decimal.csv,data,Kenneth French Developed FF3 daily factors (decimal) (reference; not used by the code)
-data/factors/french/Developed_FF5_daily_decimal.csv,data,Kenneth French Developed FF5 daily factors (decimal) (reference; not used by the code)
 data/factors/french/Europe_FF3_daily_decimal.csv,data,Kenneth French Europe FF3 daily factors (decimal)
 data/factors/french/Europe_FF5_daily_decimal.csv,data,Kenneth French Europe FF5 daily factors (decimal)
 data/factors/french/Japan_FF3_daily_decimal.csv,data,Kenneth French Japan FF3 daily factors (decimal)
@@ -22,61 +18,35 @@ data/factors/french/North_America_FF3_daily_decimal.csv,data,Kenneth French Nort
 data/factors/french/North_America_FF5_daily_decimal.csv,data,Kenneth French North America FF5 daily factors (decimal)
 data/factors/jkp/JKP_chn_FF3_daily_decimal.csv,data,JKP China merged FF3 factors (with RF)
 data/factors/jkp/JKP_chn_FF5_daily_decimal.csv,data,JKP China merged FF5 factors (with RF)
-data/factors/jkp/JKP_chn_investment_daily_vw_cap.csv,data,JKP China investment factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_chn_mkt_daily_vw_cap.csv,data,JKP China mkt factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_chn_profitability_daily_vw_cap.csv,data,JKP China profitability factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_chn_size_daily_vw_cap.csv,data,JKP China size factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_chn_value_daily_vw_cap.csv,data,JKP China value factor (value-weighted) (reference; not used by the code)
 data/factors/jkp/JKP_kor_FF3_daily_decimal.csv,data,JKP South Korea merged FF3 factors (with RF)
 data/factors/jkp/JKP_kor_FF5_daily_decimal.csv,data,JKP South Korea merged FF5 factors (with RF)
-data/factors/jkp/JKP_kor_investment_daily_vw_cap.csv,data,JKP South Korea investment factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_kor_mkt_daily_vw_cap.csv,data,JKP South Korea mkt factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_kor_profitability_daily_vw_cap.csv,data,JKP South Korea profitability factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_kor_size_daily_vw_cap.csv,data,JKP South Korea size factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_kor_value_daily_vw_cap.csv,data,JKP South Korea value factor (value-weighted) (reference; not used by the code)
 data/factors/jkp/JKP_mys_FF3_daily_decimal.csv,data,JKP Malaysia merged FF3 factors (with RF)
 data/factors/jkp/JKP_mys_FF5_daily_decimal.csv,data,JKP Malaysia merged FF5 factors (with RF)
-data/factors/jkp/JKP_mys_investment_daily_vw_cap.csv,data,JKP Malaysia investment factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_mys_mkt_daily_vw_cap.csv,data,JKP Malaysia mkt factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_mys_profitability_daily_vw_cap.csv,data,JKP Malaysia profitability factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_mys_size_daily_vw_cap.csv,data,JKP Malaysia size factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_mys_value_daily_vw_cap.csv,data,JKP Malaysia value factor (value-weighted) (reference; not used by the code)
 data/factors/jkp/JKP_tha_FF3_daily_decimal.csv,data,JKP Thailand merged FF3 factors (with RF)
 data/factors/jkp/JKP_tha_FF5_daily_decimal.csv,data,JKP Thailand merged FF5 factors (with RF)
-data/factors/jkp/JKP_tha_investment_daily_vw_cap.csv,data,JKP Thailand investment factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_tha_mkt_daily_vw_cap.csv,data,JKP Thailand mkt factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_tha_profitability_daily_vw_cap.csv,data,JKP Thailand profitability factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_tha_size_daily_vw_cap.csv,data,JKP Thailand size factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_tha_value_daily_vw_cap.csv,data,JKP Thailand value factor (value-weighted) (reference; not used by the code)
 data/factors/jkp/JKP_tur_FF3_daily_decimal.csv,data,JKP Turkey merged FF3 factors (with RF)
 data/factors/jkp/JKP_tur_FF5_daily_decimal.csv,data,JKP Turkey merged FF5 factors (with RF)
-data/factors/jkp/JKP_tur_investment_daily_vw_cap.csv,data,JKP Turkey investment factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_tur_mkt_daily_vw_cap.csv,data,JKP Turkey mkt factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_tur_profitability_daily_vw_cap.csv,data,JKP Turkey profitability factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_tur_size_daily_vw_cap.csv,data,JKP Turkey size factor (value-weighted) (reference; not used by the code)
-data/factors/jkp/JKP_tur_value_daily_vw_cap.csv,data,JKP Turkey value factor (value-weighted) (reference; not used by the code)
 data/fx/usd_per_local_currency.csv,data,Daily USD per local-currency FX rates
 data/metadata/benchmark_sample.csv,data,Local benchmark list (17)
-data/metadata/company_benchmark_pairing.csv,data,Firm–local benchmark pairing
+data/metadata/company_benchmark_pairing.csv,data,Firm–benchmark pairing (benchmark of each firm's listing market)
 data/metadata/company_sample.csv,data,"Master sample list (75 firms, with industry, size, exposure)"
-data/metadata/factor_region_map.csv,data,"Firm factor-region map (copy of results/tables/ch4_ff_factor_region_assignment.csv, for reference; the code recomputes it)"
-data/prices/benchmarks/000001_SS_Shanghai_Composite_Index.csv,data,Daily benchmark index prices: SS Shanghai Composite Index
-data/prices/benchmarks/ATX_Austrian_Traded_Index.csv,data,Daily benchmark index prices: Austrian Traded Index
-data/prices/benchmarks/AXJO_SP_ASX_200.csv,data,Daily benchmark index prices: SP ASX 200
-data/prices/benchmarks/FTSE_FTSE_100.csv,data,Daily benchmark index prices: FTSE 100
-data/prices/benchmarks/GSPC_SP_500.csv,data,Daily benchmark index prices: SP 500
-data/prices/benchmarks/GSPTSE_SP_TSX_Composite.csv,data,Daily benchmark index prices: SP TSX Composite
-data/prices/benchmarks/HSI_Hang_Seng_Index.csv,data,Daily benchmark index prices: Hang Seng Index
-data/prices/benchmarks/KLSE_FTSE_Bursa_Malaysia_KLCI.csv,data,Daily benchmark index prices: FTSE Bursa Malaysia KLCI
-data/prices/benchmarks/KS11_KOSPI.csv,data,Daily benchmark index prices: KOSPI
-data/prices/benchmarks/N225_Nikkei_225.csv,data,Daily benchmark index prices: Nikkei 225
-data/prices/benchmarks/NZ50_SP_NZX_50.csv,data,Daily benchmark index prices: SP NZX 50
-data/prices/benchmarks/OSEBX_OL_Oslo_Benchmark_Index.csv,data,Daily benchmark index prices: OL Oslo Benchmark Index
-data/prices/benchmarks/SET_BK_SET_Index.csv,data,Daily benchmark index prices: BK SET Index
-data/prices/benchmarks/SSMI_Swiss_Market_Index.csv,data,Daily benchmark index prices: Swiss Market Index
-data/prices/benchmarks/STI_Straits_Times_Index.csv,data,Daily benchmark index prices: Straits Times Index
-data/prices/benchmarks/STOXX_STOXX_Europe_600.csv,data,Daily benchmark index prices: STOXX Europe 600
-data/prices/benchmarks/XU100_BIST_100.csv,data,Daily benchmark index prices: BIST 100
+data/prices/benchmarks/000001_SS_Shanghai_Composite_Index.csv,data,Daily benchmark index prices: Shanghai Composite Index (000001.SS)
+data/prices/benchmarks/ATX_Austrian_Traded_Index.csv,data,Daily benchmark index prices: Austrian Traded Index (^ATX)
+data/prices/benchmarks/AXJO_SP_ASX_200.csv,data,Daily benchmark index prices: S&P/ASX 200 (^AXJO)
+data/prices/benchmarks/FTSE_FTSE_100.csv,data,Daily benchmark index prices: FTSE 100 (^FTSE)
+data/prices/benchmarks/GSPC_SP_500.csv,data,Daily benchmark index prices: S&P 500 (^GSPC)
+data/prices/benchmarks/GSPTSE_SP_TSX_Composite.csv,data,Daily benchmark index prices: S&P/TSX Composite (^GSPTSE)
+data/prices/benchmarks/HSI_Hang_Seng_Index.csv,data,Daily benchmark index prices: Hang Seng Index (^HSI)
+data/prices/benchmarks/KLSE_FTSE_Bursa_Malaysia_KLCI.csv,data,Daily benchmark index prices: FTSE Bursa Malaysia KLCI (^KLSE)
+data/prices/benchmarks/KS11_KOSPI.csv,data,Daily benchmark index prices: KOSPI (^KS11)
+data/prices/benchmarks/N225_Nikkei_225.csv,data,Daily benchmark index prices: Nikkei 225 (^N225)
+data/prices/benchmarks/NZ50_SP_NZX_50.csv,data,Daily benchmark index prices: S&P/NZX 50 (^NZ50)
+data/prices/benchmarks/OSEBX_OL_Oslo_Benchmark_Index.csv,data,Daily benchmark index prices: Oslo Benchmark Index (OSEBX.OL)
+data/prices/benchmarks/SET_BK_SET_Index.csv,data,Daily benchmark index prices: SET Index (^SET.BK)
+data/prices/benchmarks/SSMI_Swiss_Market_Index.csv,data,Daily benchmark index prices: Swiss Market Index (^SSMI)
+data/prices/benchmarks/STI_Straits_Times_Index.csv,data,Daily benchmark index prices: Straits Times Index (^STI)
+data/prices/benchmarks/STOXX_STOXX_Europe_600.csv,data,Daily benchmark index prices: STOXX Europe 600 (^STOXX)
+data/prices/benchmarks/XU100_BIST_100.csv,data,Daily benchmark index prices: BIST 100 (XU100.IS)
 data/prices/companies/003490_KS_Korean_Air.csv,data,"Daily prices: Korean Air (003490.KS, South Korea, airline)"
 data/prices/companies/0069_HK_Shangri-La_Asia.csv,data,"Daily prices: Shangri-La Asia (0069.HK, Hong Kong, tourism_hotel)"
 data/prices/companies/020560_KS_Asiana_Airlines.csv,data,"Daily prices: Asiana Airlines (020560.KS, South Korea, airline)"
@@ -152,8 +122,10 @@ data/prices/companies/TUI1_DE_TUI.csv,data,"Daily prices: TUI (TUI1.DE, Germany/
 data/prices/companies/TZOO_Travelzoo.csv,data,"Daily prices: Travelzoo (TZOO, United States, tourism_hotel)"
 data/prices/companies/UAL_United_Airlines.csv,data,"Daily prices: United Airlines (UAL, United States, airline)"
 data/prices/companies/WEB_AX_Webjet.csv,data,"Daily prices: Webjet (WEB.AX, Australia, tourism_hotel)"
-file_inventory_cn.csv,root,Inventory of all files (Chinese)
-file_inventory_en.csv,root,Inventory of all files (English)
+docs/METHODS_cn.md,docs,Methods and models (Chinese)
+docs/METHODS_en.md,docs,Methods and models (English)
+docs/file_inventory_cn.csv,docs,Inventory of all files (Chinese)
+docs/file_inventory_en.csv,docs,Inventory of all files (English)
 mh370_study/__init__.py,code,Package description and module index
 mh370_study/config.py,code,Global parameters and data paths
 mh370_study/contagion_tests.py,code,Ch.5: DCC-GARCH and Forbes-Rigobon contagion tests

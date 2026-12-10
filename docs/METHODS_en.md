@@ -1,6 +1,6 @@
 # Methods and Models
 
-[中文版](METHODS_cn.md) · [Back to project README](README.md)
+[中文版](METHODS_cn.md) · [Back to project README](../README.md)
 
 This document sets out the econometric methods, model specifications and parameter values used in the project; each section maps directly to the implementation in `mh370_study/`. All returns are log returns in decimal units. The event date $e$ is the position of 10 March 2014 in the relevant trading calendar; if that day is not a trading day, the next trading day is used.
 
@@ -136,7 +136,7 @@ Factors are assigned by listing exchange, the same rule as the benchmark pairing
 - US, Canadian and ADR listings use the Kenneth French North America factors.
 - European, Japanese and developed Asia-Pacific listings (Australia, Hong Kong, Singapore, New Zealand) use the matching French regional factors. Hong Kong-listed Chinese firms (H-shares) therefore use the Asia Pacific factors.
 - Listings in Shanghai, Malaysia, South Korea, Istanbul and Thailand use JKP country theme factors (value-weighted), with no developed-market proxy.
-- The French Developed files and the JKP single-theme files (`*_daily_vw_cap.csv`) are included in `data/` for reference but are not used by the code; the JKP FF3/FF5 files are built from the single-theme files.
+- Each JKP FF3/FF5 file combines the country's single-theme JKP factors (market, size, value, profitability, investment; value-weighted) into one table.
 
 **Estimation and testing.**
 - The estimation window is the same as for the market model, counted on the merged stock–factor calendar, and at least 120 observations are required.

@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="README_cn.md">中文</a> · <a href="METHODS_en.md">Methods and models</a> · <a href="results/results_index_en.csv">Results index</a>
+  <b>English</b> · <a href="README_cn.md">中文</a> · <a href="docs/METHODS_en.md">Methods and models</a> · <a href="results/results_index_en.csv">Results index</a>
 </p>
 
 > [!IMPORTANT]
@@ -152,7 +152,7 @@ flowchart LR
 - **Power verdicts.** Significant effects are reported as such. Otherwise the MDE is compared with a plausible effect to separate an *informative null* from *underpowered*.
 - **Reproducibility.** One random seed (3702014) with independent streams per test; dependency versions pinned in `requirements.txt`.
 
-Full formulas and parameters: [METHODS_en.md](METHODS_en.md).
+Full formulas and parameters: [METHODS_en.md](docs/METHODS_en.md).
 
 </details>
 
@@ -318,13 +318,14 @@ A full run takes about 4–7 minutes and writes **35 tables** to `results/tables
 BlackSwanMH370/
 ├── README.md                     project description (English, homepage)
 ├── README_cn.md                  project description (Chinese)
-├── METHODS_en.md / METHODS_cn.md methods and models
-├── file_inventory_en.csv / _cn.csv  inventory of all files
 ├── requirements.txt
 ├── LICENSE                       MIT license (code and documentation)
 ├── CITATION.cff                  citation metadata
 ├── .github/workflows/tests.yml   CI: runs the unit tests on every push
 ├── assets/                       README banners and social preview image
+├── docs/
+│   ├── METHODS_en.md / _cn.md    methods and models
+│   └── file_inventory_en.csv / _cn.csv  inventory of all files
 ├── mh370_study/                  analysis code (bilingual comments)
 │   ├── config.py                 parameters and paths
 │   ├── stats_utils.py            shared statistics
@@ -339,11 +340,11 @@ BlackSwanMH370/
 │   ├── figures.py                figures
 │   └── run_all.py                one-command run
 ├── data/
-│   ├── metadata/                 sample list, pairings, benchmarks, factor-region map
+│   ├── metadata/                 sample list, benchmark pairings, benchmark list
 │   ├── prices/companies/         daily prices of 75 firms
 │   ├── prices/benchmarks/        17 benchmark indices
-│   ├── factors/french/           French regional factors
-│   ├── factors/jkp/              JKP country factors
+│   ├── factors/french/           French regional FF3/FF5 factors
+│   ├── factors/jkp/              JKP country FF3/FF5 factors
 │   └── fx/                       exchange rates
 ├── results/
 │   ├── results_index_en.csv / _cn.csv  index of result tables
@@ -360,9 +361,9 @@ BlackSwanMH370/
 
 - **Firm price files:** `<ticker>_<company name>.csv`, with "." in the ticker replaced by "_", e.g. `0753_HK_Air_China.csv`.
 - **Benchmark files:** `<index code>_<index name>.csv`, e.g. `HSI_Hang_Seng_Index.csv`.
-- **Factor files:** `<region>_<FF3|FF5>_daily_decimal.csv`; JKP single-factor files are `JKP_<country>_<theme>_daily_vw_cap.csv` (reference only, not read by the code, like the French Developed files).
+- **Factor files:** `<region>_<FF3|FF5>_daily_decimal.csv`; JKP files are `JKP_<country>_<FF3|FF5>_daily_decimal.csv`, e.g. `JKP_mys_FF3_daily_decimal.csv`.
 - **Result tables:** start with the thesis table number or chapter, e.g. `table4_1_…`, `ch5_…`, `appendix_…`.
-- **Documentation:** Chinese versions end in `_cn`; English versions end in `_en` (the English README is `README.md`).
+- **Documentation:** lives in `docs/`; Chinese versions end in `_cn` and English versions in `_en` (the READMEs stay at the root, and the English one is `README.md`).
 
 </details>
 
@@ -375,7 +376,7 @@ BlackSwanMH370/
 | Country factors | [JKP Global Factor Data](https://jkpfactors.com/) (Jensen, Kelly & Pedersen, 2023) | Factor models for China, Malaysia, Korea, Turkey and Thailand listings |
 | Exchange rates | Yahoo Finance: daily USD rates in `data/fx/` (not recorded separately in the repository) | USD conversion for the factor models |
 
-Thanks to Kenneth R. French and to Theis Jensen, Bryan Kelly and Lasse Pedersen for making their factor data freely available. Third-party data remain subject to their providers' terms of use. Methodological references are listed in [METHODS_en.md](METHODS_en.md#9-references).
+Thanks to Kenneth R. French and to Theis Jensen, Bryan Kelly and Lasse Pedersen for making their factor data freely available. Third-party data remain subject to their providers' terms of use. Methodological references are listed in [docs/METHODS_en.md](docs/METHODS_en.md#9-references).
 
 ## Citation
 
