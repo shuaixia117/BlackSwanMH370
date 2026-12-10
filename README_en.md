@@ -1,6 +1,6 @@
 # The Impact of the MH370 Disappearance on Global Capital Markets
 
-[中文版](README_cn.md) · [Methods and models](METHODS_en.md)
+[中文版](README_cn.md) · [Methods and models](METHODS_en.md) · [Consistency audit](CONSISTENCY_AUDIT_en.md)
 
 ## 1. Research Task
 
@@ -106,6 +106,8 @@ BlackSwanMH370/
 ├── README_en.md                  project description (English)
 ├── METHODS_cn.md                 methods and models (Chinese)
 ├── METHODS_en.md                 methods and models (English)
+├── CONSISTENCY_AUDIT_cn.md       consistency audit report (Chinese)
+├── CONSISTENCY_AUDIT_en.md       consistency audit report (English)
 ├── requirements.txt
 ├── file_inventory_cn.csv         inventory of all files (Chinese)
 ├── file_inventory_en.csv         inventory of all files (English)

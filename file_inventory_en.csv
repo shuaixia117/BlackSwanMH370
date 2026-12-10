@@ -1,5 +1,7 @@
 path,category,description
 .gitignore,root,Git ignore rules
+CONSISTENCY_AUDIT_cn.md,root,Consistency audit report (Chinese)
+CONSISTENCY_AUDIT_en.md,root,Consistency audit report (English)
 METHODS_cn.md,root,Methods and models (Chinese)
 METHODS_en.md,root,Methods and models (English)
 README_cn.md,root,Project description (Chinese)
