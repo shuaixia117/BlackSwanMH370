@@ -9,7 +9,7 @@
 ![Tables](https://img.shields.io/badge/results-35%20tables%20%C2%B7%206%20figures-informational)
 ![Seed](https://img.shields.io/badge/seed-3702014-lightgrey)
 
-[English](README_en.md) · [方法与模型](METHODS_cn.md) · [一致性核验报告](CONSISTENCY_AUDIT_cn.md)
+[English](README.md) · [方法与模型](METHODS_cn.md) · [一致性核验报告](CONSISTENCY_AUDIT_cn.md)
 
 </div>
 
@@ -169,8 +169,8 @@ python -m pytest -q
 
 ```
 BlackSwanMH370/
-├── README.md                     仓库首页（中英入口）
-├── README_cn.md / README_en.md   项目说明
+├── README.md                     项目说明（英文，仓库首页）
+├── README_cn.md                  项目说明（中文）
 ├── METHODS_cn.md / METHODS_en.md 方法与模型说明
 ├── CONSISTENCY_AUDIT_cn.md / _en.md  一致性核验报告
 ├── file_inventory_cn.csv / _en.csv   全部文件清单

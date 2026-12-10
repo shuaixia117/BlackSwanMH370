@@ -1,6 +1,6 @@
 # Consistency Audit Report
 
-[中文版](CONSISTENCY_AUDIT_cn.md) · [Back to README](README_en.md)
+[中文版](CONSISTENCY_AUDIT_cn.md) · [Back to README](README.md)
 
 This report records a consistency audit of the project. It checked the code, the Chinese and English README and METHODS, the metadata, the 35 result tables and the 6 figures. It found 15 inconsistencies, all now fixed. For each one, this report gives the problem, the fix and the effect on the results.
 

@@ -1,6 +1,6 @@
 # Methods and Models
 
-[中文版](METHODS_cn.md) · [Back to project README](README_en.md)
+[中文版](METHODS_cn.md) · [Back to project README](README.md)
 
 This document sets out the econometric methods, model specifications and parameter values used in the project; each section maps directly to the implementation in `mh370_study/`. All returns are log returns in decimal units. The event date $e$ is the position of 10 March 2014 in the relevant trading calendar; if that day is not a trading day, the next trading day is used.
 
