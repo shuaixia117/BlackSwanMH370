@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 from . import figures
-from .config import StudyConfig
+from .config import CONFIRMATORY_VOL_HORIZON, StudyConfig
 from .contagion_tests import ContagionConfig, DccConfig, DccFdrEngine, ForbesRigobonEngine
 from .data_alignment import AlignmentConfig, DataAligner
 from .event_study import EventStudyConfig, EventStudyEngine
@@ -69,11 +69,11 @@ TABLE_INDEX = {
     "table5_3_dcc_pre_event_targeting": ("第5章 Ch.5", "DCC 事件前相关目标稳健性", "DCC pre-event correlation targeting"),
     "table5_4_fr_mh17_cluster_window": ("第5章 Ch.5", "跨越 MH17 的 90 日灾难簇窗口", "90-day disaster-cluster window spanning MH17"),
     "table6_1_idiosyncratic_volatility_avr": ("第6章 Ch.6", "特质波动率与放大比 AVR", "Idiosyncratic volatility and AVR"),
-    "table6_2_volatility_did": ("第6章 Ch.6", "特质波动率 DiD 检验", "Idiosyncratic-volatility DiD test"),
+    "table6_2_volatility_did": ("第6章 Ch.6", "特质波动率 DiD 检验（60 日为确认性，120 日跨越 MH17 仅供参考）", "Idiosyncratic-volatility DiD test (60-day confirmatory; 120-day spans MH17, reference only)"),
     "table6_2_volatility_did_sample": ("第6章 Ch.6", "DiD 样本明细", "DiD sample detail"),
     "table6_3_avr_prewindow_robustness": ("第6章 Ch.6", "AVR 前窗稳健性", "AVR pre-window robustness"),
     "table6_4_size_contrast_logavr60": ("第6章 Ch.6", "logAVR60 规模对照", "Size contrasts of logAVR60"),
-    "table6_4_size_interaction_logavr120": ("第6章 Ch.6", "logAVR120 规模交互回归", "Size-interaction regression of logAVR120"),
+    "table6_4_size_interaction_logavr60": ("第6章 Ch.6", "logAVR60 规模交互回归", "Size-interaction regression of logAVR60"),
     "table7_1_garch_parameters": ("第7章 Ch.7", "GARCH 参数与分布选择", "GARCH parameters and distribution choice"),
     "table7_1_garch_convergence": ("第7章 Ch.7", "GARCH 各分布收敛诊断", "GARCH convergence by distribution"),
     "table7_1_garch_oos_refits": ("第7章 Ch.7", "GARCH 样本外逐次重估", "GARCH out-of-sample refits"),
@@ -183,13 +183,18 @@ class Study:
         t0 = time.time()
         vol = self.save("table6_1_idiosyncratic_volatility_avr", es.volatility_response(assets, market, bmap).merge(char, on="Ticker", how="left"))
         self.save("table6_4_size_contrast_logavr60", EventStudyEngine.size_group_contrasts(vol, "logAVR_60"))
-        self.save("table6_4_size_interaction_logavr120", EventStudyEngine.size_interaction_regression(vol, "logAVR_120"))
+        h = CONFIRMATORY_VOL_HORIZON
+        self.save(f"table6_4_size_interaction_logavr{h}", EventStudyEngine.size_interaction_regression(vol, f"logAVR_{h}"))
         rob_rows = []
         for pre in AVR_PRE_WINDOWS:
             vr = es.volatility_response(assets, market, bmap, pre=pre)
             vr = vr[vr["Model_Status"].astype(str).eq("OK")]
-            rob_rows.append({"pre_window": f"[{pre[0]},{pre[1]}]", "n": len(vr), "mean_logAVR_120": float(vr["logAVR_120"].mean()) if len(vr) else np.nan,
-                             "median_AVR_120": float(vr["AVR_120"].median()) if len(vr) else np.nan, "share_AVR120_gt1": float((vr["AVR_120"] > 1).mean()) if len(vr) else np.nan})
+            row = {"pre_window": f"[{pre[0]},{pre[1]}]", "n": len(vr)}
+            for hh in (60, 120):  # 60 日为确认性，120 日跨越 MH17 / 60-day confirmatory, 120-day spans MH17
+                row.update({f"mean_logAVR_{hh}": float(vr[f"logAVR_{hh}"].mean()) if len(vr) else np.nan,
+                            f"median_AVR_{hh}": float(vr[f"AVR_{hh}"].median()) if len(vr) else np.nan,
+                            f"share_AVR{hh}_gt1": float((vr[f"AVR_{hh}"] > 1).mean()) if len(vr) else np.nan})
+            rob_rows.append(row)
         self.save("table6_3_avr_prewindow_robustness", pd.DataFrame(rob_rows))
         did, did_sample = es.did_volatility_response(assets, market, bmap, char)
         self.save("table6_2_volatility_did", did)

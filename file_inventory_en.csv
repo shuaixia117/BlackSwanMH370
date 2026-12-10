@@ -198,7 +198,7 @@ results/tables/table6_2_volatility_did.csv,results,Idiosyncratic-volatility DiD 
 results/tables/table6_2_volatility_did_sample.csv,results,DiD sample detail
 results/tables/table6_3_avr_prewindow_robustness.csv,results,AVR pre-window robustness
 results/tables/table6_4_size_contrast_logavr60.csv,results,Size contrasts of logAVR60
-results/tables/table6_4_size_interaction_logavr120.csv,results,Size-interaction regression of logAVR120
+results/tables/table6_4_size_interaction_logavr60.csv,results,Size-interaction regression of logAVR60
 results/tables/table7_1_garch_convergence.csv,results,GARCH convergence by distribution
 results/tables/table7_1_garch_oos_refits.csv,results,GARCH out-of-sample refits
 results/tables/table7_1_garch_parameters.csv,results,GARCH parameters and distribution choice

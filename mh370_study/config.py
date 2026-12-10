@@ -18,6 +18,11 @@ MH17_DATE = "2014-07-17"
 SAMPLE_START = "2012-01-03"
 SAMPLE_END = "2016-12-30"
 RANDOM_SEED = 3702014
+# 确认性窗口最长到事件后 +60 个交易日（MH17 约在 +87~+90 日）；波动率主检验用 [+1,+60]，
+# [+1,+120] 跨越 MH17，仅供参考
+# Confirmatory windows end by +60 trading days (MH17 falls at about +87 to +90); the main volatility
+# tests use [+1,+60], and [+1,+120] spans MH17 and is reference only
+CONFIRMATORY_VOL_HORIZON = 60
 
 
 @dataclass(frozen=True)

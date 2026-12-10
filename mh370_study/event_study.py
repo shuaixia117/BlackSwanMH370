@@ -119,6 +119,13 @@ class EventStudyEngine:
         z = ((event_ranks.mean() - expected) / rank_std) * np.sqrt(len(event_positions))
         return float(2 * stats.norm.sf(abs(z)))
 
+    def _covers_confounding(self, center: int, left: int, right: int, confounding_positions) -> bool:
+        """窗口 [center+left, center+right] 是否覆盖任一混淆日期 ±k（与安慰剂排除规则相同）。
+        Whether the window [center+left, center+right] covers any confounding date ±k (same rule as the placebo exclusion).
+        """
+        k = int(self.config.confounding_block)
+        return any(center + left <= pos + k and center + right >= pos - k for pos in confounding_positions)
+
     def _rbar_from(self, tickers) -> float:
         """估计窗标准化残差的平均两两相关 r̄ / Mean pairwise correlation r̄ of estimation-window residuals."""
         series = [self.est_std_residuals_[str(t)] for t in tickers if str(t) in self.est_std_residuals_]
@@ -194,8 +201,13 @@ class EventStudyEngine:
                         raise ValueError(f"Test window {label} outside sample for {ticker}")
                     car = float(ar_full.iloc[positions].sum())
                     mkt_win = m.iloc[positions].to_numpy(dtype=float)
-                    # 含预测误差修正的 CAR 方差（BMP 标准化）/ CAR variance with prediction-error correction (BMP)
-                    car_var = resid_var * float(np.sum(1.0 + 1.0 / l_est + ((mkt_win - mkt_bar) ** 2 / ss_m if ss_m > 0 else 0.0)))
+                    # 含预测误差的 CAR 方差（含跨日协方差，与多因子模型的 ι'X_W(X'X)^{-1}X_W'ι 一致）：
+                    # Var(CAR) = σ² [L_W + L_W²/L + (Σ_W (R_m − R̄_m))² / Σ_E (R_m − R̄_m)²]
+                    # CAR variance with the full prediction error (incl. cross-day covariance; identical to the
+                    # multi-factor ι'X_W(X'X)^{-1}X_W'ι form)
+                    l_win = len(positions)
+                    dev_sum = float(np.sum(mkt_win - mkt_bar))
+                    car_var = resid_var * (l_win + l_win**2 / l_est + (dev_sum**2 / ss_m if ss_m > 0 else 0.0))
                     scar = car / np.sqrt(car_var) if car_var > 0 else float("nan")
                     pp, pn = self._placebo_pvalue(ar_full, ec, left, right, car, conf_pos)
                     rows.append(
@@ -208,6 +220,7 @@ class EventStudyEngine:
                             "Bootstrap_Inference_Note": "iid_residual_bootstrap_secondary_placebo_primary",
                             "Placebo_p": pp, "Placebo_N_draws": pn,
                             "Placebo_Min_Resolvable_p": 1.0 / (pn + 1) if pn > 0 else np.nan,
+                            "Window_Covers_Confounding": self._covers_confounding(ec, left, right, conf_pos),
                             "Model_Status": "OK",
                         }
                     )
@@ -247,6 +260,10 @@ class EventStudyEngine:
             scars = valid["SCAR"].dropna().to_numpy(dtype=float) if "SCAR" in valid.columns else np.array([])
             n = len(cars)
             row: dict[str, object] = {"Window_Type": window_type, "N": n, "Mean_CAR": float(cars.mean()) if n else nan}
+            # 窗口若覆盖混淆事件（MH17±k）则只作参考，不属确认性检验 / Windows covering the confounding event are reference only
+            covers = valid["Window_Covers_Confounding"].fillna(False).astype(bool) if "Window_Covers_Confounding" in valid.columns else pd.Series(False, index=valid.index)
+            row["Share_Firms_Window_Covers_MH17"] = float(covers.mean()) if len(covers) else nan
+            row["Window_Status"] = "spans_MH17_reference_only" if covers.any() else "confirmatory"
             if n < 3:
                 row.update({k: nan for k in keys})
                 rows.append(row)
@@ -396,6 +413,7 @@ class EventStudyEngine:
                     raise ValueError("no common asset-benchmark trading dates")
                 idx = aligned.index
                 c = self._event_index(idx, self.config.event_date)
+                conf_pos = positions_for_dates(idx, self.config.confounding_dates)
                 if c + est_left < 0 or c + est_right >= len(idx):
                     raise ValueError("estimation window outside sample")
                 self._check_bounds(c, len(idx), (pre, *posts))
@@ -413,6 +431,7 @@ class EventStudyEngine:
                     row[f"Sigma_post_{pr}"] = so
                     row[f"AVR_{pr}"] = so / sp if sp and sp > 0 else np.nan
                     row[f"logAVR_{pr}"] = float(np.log(so / sp)) if sp and sp > 0 and so and so > 0 else np.nan
+                    row[f"Post{pr}_Covers_MH17"] = self._covers_confounding(c, pl, pr, conf_pos)
                 row["Model_Status"] = "OK"
                 rows.append(row)
             except Exception as exc:
@@ -420,45 +439,52 @@ class EventStudyEngine:
         return pd.DataFrame(rows)
 
     def did_volatility_response(self, asset_returns, market_returns, benchmark_map, char, pre=(-180, -61), posts=((1, 60), (1, 120)), treated_groups=TREATED_GROUPS, n_perm: int = 9999, seed: int = 3702014):
-        """表 6-2：处理组（高暴露航空）− 对照组 的 logAVR 差异，置换检验。
-        Table 6-2: treated (high-exposure airlines) minus control difference in logAVR, permutation test.
+        """表 6-2：处理组（高暴露航空）− 对照组 的 logAVR 差异，置换检验；每个事件后窗口各一组。
+        Table 6-2: treated (high-exposure airlines) minus control difference in logAVR, permutation test,
+        one set per post-event window.
         """
         vol = self.volatility_response(asset_returns, market_returns, benchmark_map, pre=pre, posts=posts)
         vol = vol[vol["Model_Status"].astype(str).eq("OK")]
         if char is not None and not char.empty and "Ticker" in char.columns:
             vol = vol.merge(char, on="Ticker", how="left")
-        last = posts[-1][1]
-        bench_logavr: dict[str, float] = {}
-        if isinstance(market_returns, pd.DataFrame) and benchmark_map:
-            for bench in set(benchmark_map.values()):
-                if bench not in market_returns.columns:
-                    continue
-                s = market_returns[bench].dropna()
-                c = self._event_index(s.index, self.config.event_date)
-                try:
-                    self._check_bounds(c, len(s), (pre, posts[-1]))
-                except ValueError:
-                    bench_logavr[bench] = np.nan
-                    continue
-                sp = float(s.iloc[c + pre[0] : c + pre[1] + 1].std(ddof=1))
-                so = float(s.iloc[c + posts[-1][0] : c + posts[-1][1] + 1].std(ddof=1))
-                bench_logavr[bench] = float(np.log(so / sp)) if sp > 0 and so > 0 else np.nan
-        key = "benchmark_ticker" if "benchmark_ticker" in vol.columns else ("Benchmark" if "Benchmark" in vol.columns else None)
-        vol["bench_logAVR"] = vol[key].map(bench_logavr) if key else np.nan
-        # 相对市场的 logAVR = 特质 logAVR − 基准指数 logAVR / Market-relative logAVR
-        vol["market_relative_logAVR"] = vol[f"logAVR_{last}"] - vol["bench_logAVR"]
+        # 每个事件后窗口分别计算；覆盖 MH17±k 的窗口标为仅供参考
+        # One DiD per post window; windows covering MH17 ±k are flagged reference only
         vol["treated"] = vol["exposure_group"].isin(treated_groups) if "exposure_group" in vol.columns else False
-        rng = np.random.default_rng(seed)
+        key = "benchmark_ticker" if "benchmark_ticker" in vol.columns else ("Benchmark" if "Benchmark" in vol.columns else None)
         rows = []
-        for column, label in ((f"logAVR_{last}", "idiosyncratic_logAVR_DiD"), ("market_relative_logAVR", "market_relative_logAVR_DiD")):
-            valid = vol.dropna(subset=[column])
-            tr = valid[valid["treated"]][column].to_numpy(dtype=float)
-            co = valid[~valid["treated"]][column].to_numpy(dtype=float)
-            if len(tr) >= 2 and len(co) >= 2:
-                rows.append({"outcome": label, "n_treated": len(tr), "n_control": len(co), "mean_treated": float(tr.mean()), "mean_control": float(co.mean()),
-                             "DiD_treated_minus_control": float(tr.mean() - co.mean()), "perm_p": permutation_mean_diff(tr, co, n_perm, rng)})
-            else:
-                rows.append({"outcome": label, "n_treated": len(tr), "n_control": len(co), "mean_treated": np.nan, "mean_control": np.nan, "DiD_treated_minus_control": np.nan, "perm_p": np.nan})
+        for post in posts:
+            h = post[1]
+            rng = np.random.default_rng(seed)  # 每个窗口独立且可复现 / independent, reproducible stream per window
+            bench_logavr: dict[str, float] = {}
+            if isinstance(market_returns, pd.DataFrame) and benchmark_map:
+                for bench in set(benchmark_map.values()):
+                    if bench not in market_returns.columns:
+                        continue
+                    s = market_returns[bench].dropna()
+                    c = self._event_index(s.index, self.config.event_date)
+                    try:
+                        self._check_bounds(c, len(s), (pre, post))
+                    except ValueError:
+                        bench_logavr[bench] = np.nan
+                        continue
+                    sp = float(s.iloc[c + pre[0] : c + pre[1] + 1].std(ddof=1))
+                    so = float(s.iloc[c + post[0] : c + post[1] + 1].std(ddof=1))
+                    bench_logavr[bench] = float(np.log(so / sp)) if sp > 0 and so > 0 else np.nan
+            vol[f"bench_logAVR_{h}"] = vol[key].map(bench_logavr) if key else np.nan
+            # 相对市场的 logAVR = 特质 logAVR − 基准指数 logAVR / Market-relative logAVR
+            vol[f"market_relative_logAVR_{h}"] = vol[f"logAVR_{h}"] - vol[f"bench_logAVR_{h}"]
+            cover_col = f"Post{h}_Covers_MH17"
+            status = "spans_MH17_reference_only" if cover_col in vol.columns and vol[cover_col].fillna(False).astype(bool).any() else "confirmatory"
+            for column, label in ((f"logAVR_{h}", f"idiosyncratic_logAVR{h}_DiD"), (f"market_relative_logAVR_{h}", f"market_relative_logAVR{h}_DiD")):
+                valid = vol.dropna(subset=[column])
+                tr = valid[valid["treated"]][column].to_numpy(dtype=float)
+                co = valid[~valid["treated"]][column].to_numpy(dtype=float)
+                base = {"outcome": label, "post_window": f"[+{post[0]},+{h}]", "Window_Status": status, "n_treated": len(tr), "n_control": len(co)}
+                if len(tr) >= 2 and len(co) >= 2:
+                    rows.append({**base, "mean_treated": float(tr.mean()), "mean_control": float(co.mean()),
+                                 "DiD_treated_minus_control": float(tr.mean() - co.mean()), "perm_p": permutation_mean_diff(tr, co, n_perm, rng)})
+                else:
+                    rows.append({**base, "mean_treated": np.nan, "mean_control": np.nan, "DiD_treated_minus_control": np.nan, "perm_p": np.nan})
         return pd.DataFrame(rows), vol
 
     # -------------------------------------------------- 事件时间 / event time

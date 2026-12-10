@@ -149,3 +149,41 @@ def test_region_aware_dcc_uses_rule():
     z = pd.DataFrame(rng.normal(size=(400, 2)), index=idx, columns=["A", "B"])
     out = DccFdrEngine(DccConfig(event_date=str(idx[250].date()), placebo_replications=50)).run(z, [("A", "B")], alignment_for=lambda a, b: "contemporaneous")
     assert set(out["Alignment_Mode"]) == {"contemporaneous"}
+
+
+def test_market_model_car_variance_matches_matrix_prediction_error():
+    # 市场模型 SCAR 的方差应等于 σ²(L_W + ι'X_W(X'X)^{-1}X_W'ι)，与多因子模型同一公式
+    # The market-model SCAR variance must equal σ²(L_W + ι'X_W(X'X)^{-1}X_W'ι), as in the factor models
+    rng = np.random.default_rng(21)
+    idx = pd.bdate_range("2012-01-02", periods=500)
+    market = pd.Series(rng.normal(0, 0.01, len(idx)), index=idx, name="MKT")
+    asset = (0.0002 + 1.2 * market + rng.normal(0, 0.012, len(idx))).to_frame("A")
+    ec = 300
+    cfg = EventStudyConfig(event_date=str(idx[ec].date()), test_windows=(("post120", 1, 120),), placebo_replications=20, bootstrap_replications=20)
+    row = EventStudyEngine(cfg).run(asset, market).iloc[0]
+    est = slice(ec - 210, ec - 30 + 1)
+    X = np.column_stack([np.ones(181), market.iloc[est].to_numpy()])
+    y = asset["A"].iloc[est].to_numpy()
+    beta = np.linalg.lstsq(X, y, rcond=None)[0]
+    sigma2 = float(((y - X @ beta) ** 2).sum() / (181 - 2))
+    Xw = np.column_stack([np.ones(120), market.iloc[ec + 1 : ec + 121].to_numpy()])
+    s = Xw.sum(axis=0)
+    var = sigma2 * (120 + float(s @ np.linalg.inv(X.T @ X) @ s))
+    assert np.isclose(row["SCAR"], row["Actual_CAR"] / np.sqrt(var))
+
+
+def test_windows_covering_mh17_are_flagged_reference_only():
+    rng = np.random.default_rng(22)
+    idx = pd.bdate_range("2012-01-02", periods=600)
+    market = pd.Series(rng.normal(0, 0.01, len(idx)), index=idx, name="MKT")
+    assets = pd.DataFrame({f"A{i}": market + rng.normal(0, 0.01, len(idx)) for i in range(4)})
+    ec = 300
+    cfg = EventStudyConfig(event_date=str(idx[ec].date()), confounding_dates=(str(idx[ec + 88].date()),),
+                           test_windows=(("post60", 1, 60), ("post120", 1, 120)), placebo_replications=20, bootstrap_replications=20)
+    engine = EventStudyEngine(cfg)
+    ev = engine.run(assets, market)
+    cs = engine.cross_sectional_inference(ev, 181).set_index("Window_Type")
+    assert cs.loc["post60", "Window_Status"] == "confirmatory"
+    assert cs.loc["post120", "Window_Status"] == "spans_MH17_reference_only"
+    vol = engine.volatility_response(assets, market)
+    assert not vol["Post60_Covers_MH17"].any() and vol["Post120_Covers_MH17"].all()

@@ -588,7 +588,7 @@ def test_did_volatility_recovers_treated_effect():
         pd.DataFrame(char_rows),
         n_perm=2000,
     )
-    row = did[did["outcome"] == "idiosyncratic_logAVR_DiD"].iloc[0]
+    row = did[did["outcome"] == "idiosyncratic_logAVR120_DiD"].iloc[0]
     assert row["DiD_treated_minus_control"] > 0
     assert row["perm_p"] < 0.05
 

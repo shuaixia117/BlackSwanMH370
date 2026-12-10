@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+from .config import CONFIRMATORY_VOL_HORIZON
 from .contagion_tests import DccConfig, DccFdrEngine
 from .data_alignment import DataAligner
 from .stats_utils import Z_80_POWER, event_position, placebo_centers, positions_for_dates
@@ -97,9 +98,11 @@ def build_power_table(tables: dict[str, pd.DataFrame], residuals: pd.DataFrame, 
         add("exposure_gradient_long", "HC3_slope_per_rank", float(r["coef"].iloc[0]), se, Z_80_POWER * se, PLAUSIBLE["exposure_per_rank"], n_assets,
             f"direct-vs-global (x3 ranks): MDE={3 * Z_80_POWER * se:.4f} vs plausible {3 * PLAUSIBLE['exposure_per_rank']:.3f}")
 
-    # C. 规模调节 / size moderation (logAVR120)
-    si = tables["table6_4_size_interaction_logavr120"]
-    for term, label in (("size_large", "size_main_logAVR120"), ("size_x_exposure", "size_x_exposure_logAVR120")):
+    # 波动率检验使用确认性窗口 [+1,+H]（H=60，不含 MH17）/ volatility tests use the confirmatory window [+1,+H] (H=60, MH17-free)
+    H = CONFIRMATORY_VOL_HORIZON
+    # C. 规模调节 / size moderation (logAVR_H)
+    si = tables[f"table6_4_size_interaction_logavr{H}"]
+    for term, label in (("size_large", f"size_main_logAVR{H}"), ("size_x_exposure", f"size_x_exposure_logAVR{H}")):
         rr = si[si["term"] == term]
         if len(rr):
             se = float(rr["se_HC3"].iloc[0])
@@ -120,25 +123,25 @@ def build_power_table(tables: dict[str, pd.DataFrame], residuals: pd.DataFrame, 
             add(f"size_contrast_CAR_within_{channel}", f"two_sample_t(n={len(large)}v{len(small)})", float(large.mean() - small.mean()), se, tfac * se, PLAUSIBLE["size_diff_CAR"], len(large) + len(small))
 
     # D. 聚合特质波动放大 / aggregate idiosyncratic volatility amplification
-    v = tables["table6_1_idiosyncratic_volatility_avr"]["logAVR_120"].dropna().to_numpy()
+    v = tables["table6_1_idiosyncratic_volatility_avr"][f"logAVR_{H}"].dropna().to_numpy()
     if len(v) >= 3:
         se = v.std(ddof=1) / np.sqrt(len(v))
-        add("aggregate_logAVR_120", "one_sample_mean", float(v.mean()), se, Z_80_POWER * se, PLAUSIBLE["size_diff_logAVR"], len(v), "tests whether mean idiosyncratic vol amplification != 0")
+        add(f"aggregate_logAVR_{H}", "one_sample_mean", float(v.mean()), se, Z_80_POWER * se, PLAUSIBLE["size_diff_logAVR"], len(v), "tests whether mean idiosyncratic vol amplification != 0")
 
-    # D2. 波动率 DiD（处理组 − 对照组 logAVR120）/ volatility DiD (treated minus control logAVR120)
+    # D2. 波动率 DiD（处理组 − 对照组 logAVR_H）/ volatility DiD (treated minus control logAVR_H)
     did_sample, did = tables.get("table6_2_volatility_did_sample", pd.DataFrame()), tables.get("table6_2_volatility_did", pd.DataFrame())
-    if {"treated", "logAVR_120"}.issubset(did_sample.columns):
-        ds = did_sample.dropna(subset=["logAVR_120"])
+    if {"treated", f"logAVR_{H}"}.issubset(did_sample.columns):
+        ds = did_sample.dropna(subset=[f"logAVR_{H}"])
         treated = ds["treated"].astype(str).str.lower().eq("true")
-        tr, co = ds.loc[treated, "logAVR_120"].to_numpy(dtype=float), ds.loc[~treated, "logAVR_120"].to_numpy(dtype=float)
+        tr, co = ds.loc[treated, f"logAVR_{H}"].to_numpy(dtype=float), ds.loc[~treated, f"logAVR_{H}"].to_numpy(dtype=float)
         if len(tr) >= 2 and len(co) >= 2:
             df = len(tr) + len(co) - 2
             sp = np.sqrt(((len(tr) - 1) * tr.var(ddof=1) + (len(co) - 1) * co.var(ddof=1)) / df)
             se = sp * np.sqrt(1 / len(tr) + 1 / len(co))
             tfac = float(stats.t.ppf(1 - ALPHA / 2, df) + stats.t.ppf(POWER, df))
-            r = did[did["outcome"] == "idiosyncratic_logAVR_DiD"] if "outcome" in did.columns else pd.DataFrame()
+            r = did[did["outcome"] == f"idiosyncratic_logAVR{H}_DiD"] if "outcome" in did.columns else pd.DataFrame()
             perm_p = float(r["perm_p"].iloc[0]) if len(r) else None
-            add("volatility_DiD_logAVR_120", f"two_sample_t(n={len(tr)}v{len(co)})", float(tr.mean() - co.mean()), se, tfac * se, PLAUSIBLE["did_logAVR"], len(tr) + len(co),
+            add(f"volatility_DiD_logAVR_{H}", f"two_sample_t(n={len(tr)}v{len(co)})", float(tr.mean() - co.mean()), se, tfac * se, PLAUSIBLE["did_logAVR"], len(tr) + len(co),
                 f"treated minus control; significance from permutation p={perm_p:.3f}" if perm_p is not None else "treated minus control", p_value=perm_p)
 
     # E. DCC 相关变化：安慰剂零分布离散度 / DCC shift: dispersion of the placebo null

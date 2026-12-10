@@ -7,6 +7,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from .config import CONFIRMATORY_VOL_HORIZON
+
 
 def _mde(power: pd.DataFrame, target_substring: str, estimator: str | None = None) -> float:
     if power.empty:
@@ -42,11 +44,12 @@ def build_headline(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
 
     # 3. 持续特质波动 / persistent idiosyncratic volatility
     if not did.empty:
-        r = did[did["outcome"] == "idiosyncratic_logAVR_DiD"]
+        H = CONFIRMATORY_VOL_HORIZON
+        r = did[did["outcome"] == f"idiosyncratic_logAVR{H}_DiD"]
         if len(r):
             est, pp, nt, mde = float(r["DiD_treated_minus_control"].iloc[0]), float(r["perm_p"].iloc[0]), int(r["n_treated"].iloc[0]), _mde(power, "volatility_DiD")
             v = "MH370-specific idiosyncratic volatility amplification" if pp < 0.05 and est > 0 else ("treated volatility fell relative to control" if pp < 0.05 else "no MH370-specific amplification after differencing the 2013-14 regime")
-            rows.append({"result": "Persistent idiosyncratic volatility (DiD: treated vs control)", "estimate": round(est, 4), "primary_inference": f"perm p={pp:.3f}; treated n={nt} (MDE={mde:.3f})", "MDE_80pct": round(mde, 4), "verdict": v})
+            rows.append({"result": f"Persistent idiosyncratic volatility (DiD: treated vs control, [+1,+{H}], MH17-free)", "estimate": round(est, 4), "primary_inference": f"perm p={pp:.3f}; treated n={nt} (MDE={mde:.3f})", "MDE_80pct": round(mde, 4), "verdict": v})
 
     # 4. 尾部模型风险 / tail model risk
     if not ml.empty:

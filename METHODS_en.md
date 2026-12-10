@@ -48,13 +48,15 @@ is estimated by OLS over the estimation window $[e-210,\ e-30]$ ($L = 181$ tradi
 
 The cumulative abnormal return is $CAR_i(\tau_1,\tau_2) = \sum_{t=\tau_1}^{\tau_2} AR_{it}$.
 
+MH17 falls about 87–90 trading days after the event (depending on the calendar), so `post120` covers it. Each window is flagged by whether it covers MH17 ±5 trading days on a firm's calendar (`Window_Covers_Confounding`); in Table 4-1, windows that do are marked `spans_MH17_reference_only` and are not confirmatory. All other windows end by +60 and are confirmatory.
+
 ### 2.3 Standardised CAR
 
-The CAR variance includes the prediction-error term:
+The CAR variance includes the full prediction-error term, including the covariance of the prediction errors across days in the window:
 
-$$\operatorname{Var}(CAR_i) = \hat\sigma_i^2 \sum_{t\in W}\left[1 + \frac{1}{L} + \frac{(R_{mt} - \bar R_m)^2}{\sum_{s\in E}(R_{ms} - \bar R_m)^2}\right],$$
+$$\operatorname{Var}(CAR_i) = \hat\sigma_i^2 \left[L_W + \frac{L_W^2}{L} + \frac{\left(\sum_{t\in W}(R_{mt} - \bar R_m)\right)^2}{\sum_{s\in E}(R_{ms} - \bar R_m)^2}\right],$$
 
-where $W$ is the test window, $E$ the estimation window and $\bar R_m$ the estimation-window mean of the market return. The standardised CAR is $SCAR_i = CAR_i / \sqrt{\operatorname{Var}(CAR_i)}$.
+where $W$ is the test window ($L_W$ days), $E$ the estimation window and $\bar R_m$ the estimation-window mean of the market return. This equals $\hat\sigma_i^2\left(L_W + \iota' X_W (X'X)^{-1} X_W' \iota\right)$ with $X = [1, R_m]$, the same formula as for the multi-factor models in Section 3. The standardised CAR is $SCAR_i = CAR_i / \sqrt{\operatorname{Var}(CAR_i)}$.
 
 ### 2.4 Firm-level inference
 
@@ -109,7 +111,7 @@ $$CAR_i = a + b\cdot \text{ExposureRank}_i + \sum_k c_k\,\text{Channel}_{ik} + d
 - Channel dummies: airport, tourism/hotel and insurance/finance (baseline: airlines).
 - Region fixed effects: Asia, Europe and Oceania (baseline: Americas).
 
-Table 6-4 uses $\log AVR_{120}$ as the dependent variable and adds a size × exposure interaction.
+Table 6-4 uses $\log AVR_{60}$ (the confirmatory volatility window) as the dependent variable and adds a size × exposure interaction.
 
 **Size contrasts.** The difference in means between large and mid/small firms is tested with 9999 permutations, for the full sample and within the airport and tourism/hotel channels; $p = (\text{count}+1)/(9999+1)$.
 
@@ -153,13 +155,13 @@ $$\operatorname{Var}(CAR_i) = \hat\sigma_i^2\left(L_W + \iota' X_W (X'X)^{-1} X_
 
 $$AVR_i^{(h)} = \frac{\sigma\!\left(AR_{i,[+1,+h]}\right)}{\sigma\!\left(AR_{i,[-180,-61]}\right)}, \qquad h \in \{60, 120\},$$
 
-and $\log AVR$ is reported as well. The pre-window robustness check uses three alternative pre-windows: $[-150,-61]$, $[-120,-61]$ and $[-60,-1]$. If a pre- or post-window falls outside the sample, the firm is recorded as failed rather than truncated.
+and $\log AVR$ is reported as well. $h = 60$ is the confirmatory horizon; $[+1,+120]$ covers MH17 and is reported for reference only (flagged per firm in `Post120_Covers_MH17`). The pre-window robustness check uses three alternative pre-windows: $[-150,-61]$, $[-120,-61]$ and $[-60,-1]$. If a pre- or post-window falls outside the sample, the firm is recorded as failed rather than truncated.
 
 **Difference-in-differences (DiD).** The treated group is the direct-exposure and Asia-Pacific airlines (13 firms); the control group is the remaining 62 firms:
 
-$$\text{DiD} = \overline{\log AVR_{120}}^{\,treated} - \overline{\log AVR_{120}}^{\,control},$$
+$$\text{DiD}^{(h)} = \overline{\log AVR_{h}}^{\,treated} - \overline{\log AVR_{h}}^{\,control},$$
 
-with inference from 9999 permutations. A market-relative version is also reported, using $\log AVR_{120,i} - \log AVR_{120,\text{bench}(i)}$ as the outcome; the benchmark term is the volatility ratio of the benchmark index's raw returns.
+with inference from 9999 permutations. $h = 60$ is the confirmatory test; $h = 120$ spans MH17 and is reported as reference (`Window_Status` column). A market-relative version is also reported, using $\log AVR_{h,i} - \log AVR_{h,\text{bench}(i)}$ as the outcome; the benchmark term is the volatility ratio of the benchmark index's raw returns.
 
 ---
 
@@ -268,7 +270,7 @@ $$\text{MDE} = (z_{0.975} + z_{0.80})\cdot SE \approx 2.80\cdot SE.$$
 | Size moderation (logAVR) | HC3 SE | 0.10 |
 | Within-channel size contrast | Pooled two-sample SE, with t quantiles in place of z | 3% |
 | Aggregate logAVR | $s/\sqrt N$ | 0.10 |
-| Volatility DiD (logAVR$_{120}$, treated minus control) | Pooled two-sample SE, with t quantiles in place of z | 0.10 |
+| Volatility DiD (logAVR$_{60}$, treated minus control) | Pooled two-sample SE, with t quantiles in place of z | 0.10 |
 | DCC shift | SD of placebo $\Delta$; windows and placebo rules as for the Section 6.2 long window (pre $[-60,-1]$, post $[0,+60]$, excluding event ±60 and MH17 ±5) | 0.10 |
 
 **Effective sample size.** $N_{eff} = N / (1 + (N-1)\bar r)$.

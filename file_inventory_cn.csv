@@ -198,7 +198,7 @@ results/tables/table6_2_volatility_did.csv,结果,特质波动率 DiD 检验
 results/tables/table6_2_volatility_did_sample.csv,结果,DiD 样本明细
 results/tables/table6_3_avr_prewindow_robustness.csv,结果,AVR 前窗稳健性
 results/tables/table6_4_size_contrast_logavr60.csv,结果,logAVR60 规模对照
-results/tables/table6_4_size_interaction_logavr120.csv,结果,logAVR120 规模交互回归
+results/tables/table6_4_size_interaction_logavr60.csv,结果,logAVR60 规模交互回归
 results/tables/table7_1_garch_convergence.csv,结果,GARCH 各分布收敛诊断
 results/tables/table7_1_garch_oos_refits.csv,结果,GARCH 样本外逐次重估
 results/tables/table7_1_garch_parameters.csv,结果,GARCH 参数与分布选择

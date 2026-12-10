@@ -48,13 +48,15 @@ $$R_{it} = \alpha_i + \beta_i R_{mt} + \varepsilon_{it},$$
 
 累计异常收益为 $CAR_i(\tau_1,\tau_2) = \sum_{t=\tau_1}^{\tau_2} AR_{it}$。
 
+MH17 位于事件后约第 87–90 个交易日（视交易日历而定），因此 `post120` 窗口覆盖了它。每个窗口都按公司交易日历标记是否覆盖 MH17±5 个交易日（`Window_Covers_Confounding`）；表 4-1 中覆盖的窗口标为 `spans_MH17_reference_only`，不属确认性检验。其余窗口都在 +60 以内，属确认性检验。
+
 ### 2.3 标准化 CAR
 
-CAR 的方差包含预测误差项：
+CAR 的方差包含完整的预测误差项，包括窗口内各日预测误差之间的协方差：
 
-$$\operatorname{Var}(CAR_i) = \hat\sigma_i^2 \sum_{t\in W}\left[1 + \frac{1}{L} + \frac{(R_{mt} - \bar R_m)^2}{\sum_{s\in E}(R_{ms} - \bar R_m)^2}\right],$$
+$$\operatorname{Var}(CAR_i) = \hat\sigma_i^2 \left[L_W + \frac{L_W^2}{L} + \frac{\left(\sum_{t\in W}(R_{mt} - \bar R_m)\right)^2}{\sum_{s\in E}(R_{ms} - \bar R_m)^2}\right],$$
 
-其中 $W$ 为检验窗，$E$ 为估计窗，$\bar R_m$ 为估计窗内的市场收益均值。标准化 CAR 为 $SCAR_i = CAR_i / \sqrt{\operatorname{Var}(CAR_i)}$。
+其中 $W$ 为检验窗（共 $L_W$ 日），$E$ 为估计窗，$\bar R_m$ 为估计窗内的市场收益均值。该式等于 $\hat\sigma_i^2\left(L_W + \iota' X_W (X'X)^{-1} X_W' \iota\right)$（$X = [1, R_m]$），与第 3 节多因子模型的公式相同。标准化 CAR 为 $SCAR_i = CAR_i / \sqrt{\operatorname{Var}(CAR_i)}$。
 
 ### 2.4 公司层面推断
 
@@ -109,7 +111,7 @@ $$CAR_i = a + b\cdot \text{ExposureRank}_i + \sum_k c_k\,\text{Channel}_{ik} + d
 - 渠道哑变量：机场、旅游酒店、保险金融（基准为航空）。
 - 区域固定效应：亚洲、欧洲、大洋洲（基准为美洲）。
 
-表 6-4 以 $\log AVR_{120}$ 为因变量，并加入规模 × 暴露交互项。
+表 6-4 以 $\log AVR_{60}$（确认性波动率窗口）为因变量，并加入规模 × 暴露交互项。
 
 **规模对照。** 比较大型与中小型公司的均值差：在全样本和机场、旅游酒店渠道内分别做 9999 次置换检验，$p = (\text{count}+1)/(9999+1)$。
 
@@ -153,13 +155,13 @@ $$\operatorname{Var}(CAR_i) = \hat\sigma_i^2\left(L_W + \iota' X_W (X'X)^{-1} X_
 
 $$AVR_i^{(h)} = \frac{\sigma\!\left(AR_{i,[+1,+h]}\right)}{\sigma\!\left(AR_{i,[-180,-61]}\right)}, \qquad h \in \{60, 120\},$$
 
-并报告 $\log AVR$。前窗稳健性另取 $[-150,-61]$、$[-120,-61]$、$[-60,-1]$ 三种前窗。若前窗或后窗超出样本，该公司记为失败，不做截断。
+并报告 $\log AVR$。$h = 60$ 为确认性窗口；$[+1,+120]$ 覆盖 MH17，仅供参考（逐公司标记于 `Post120_Covers_MH17`）。前窗稳健性另取 $[-150,-61]$、$[-120,-61]$、$[-60,-1]$ 三种前窗。若前窗或后窗超出样本，该公司记为失败，不做截断。
 
 **双重差分（DiD）。** 处理组为直接暴露与亚太航空公司（13 家），对照组为其余 62 家：
 
-$$\text{DiD} = \overline{\log AVR_{120}}^{\,treated} - \overline{\log AVR_{120}}^{\,control},$$
+$$\text{DiD}^{(h)} = \overline{\log AVR_{h}}^{\,treated} - \overline{\log AVR_{h}}^{\,control},$$
 
-用 9999 次置换检验推断。另报告相对市场的版本：以 $\log AVR_{120,i} - \log AVR_{120,\text{bench}(i)}$ 为结果变量，其中基准项用基准指数原始收益的波动比计算。
+用 9999 次置换检验推断。$h = 60$ 为确认性检验；$h = 120$ 跨越 MH17，作为参考报告（`Window_Status` 列）。另报告相对市场的版本：以 $\log AVR_{h,i} - \log AVR_{h,\text{bench}(i)}$ 为结果变量，其中基准项用基准指数原始收益的波动比计算。
 
 ---
 
@@ -268,7 +270,7 @@ $$\text{MDE} = (z_{0.975} + z_{0.80})\cdot SE \approx 2.80\cdot SE.$$
 | 规模调节（logAVR） | HC3 标准误 | 0.10 |
 | 渠道内规模对照 | 两样本合并方差 SE，用 t 分位数代替 z | 3% |
 | 聚合 logAVR | $s/\sqrt N$ | 0.10 |
-| 波动率 DiD（logAVR$_{120}$，处理组 − 对照组） | 两样本合并方差 SE，用 t 分位数代替 z | 0.10 |
+| 波动率 DiD（logAVR$_{60}$，处理组 − 对照组） | 两样本合并方差 SE，用 t 分位数代替 z | 0.10 |
 | DCC 相关变化 | 安慰剂 $\Delta$ 的标准差；窗口与安慰剂规则同第 6.2 节 long 窗口（前窗 $[-60,-1]$、后窗 $[0,+60]$，屏蔽事件 ±60 与 MH17±5） | 0.10 |
 
 **有效样本量。** $N_{eff} = N / (1 + (N-1)\bar r)$。
