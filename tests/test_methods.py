@@ -96,6 +96,44 @@ def test_power_verdict_rules():
     assert verdict(0.01, 0.050, 0.140, 0.10) == "UNDERPOWERED"
 
 
+def test_power_verdict_uses_primary_p_value_when_given():
+    # |obs|/SE > 1.96，但主推断（如 FDR 后安慰剂 p）不显著 → 不得判为显著
+    # |obs|/SE > 1.96 but the primary inference (e.g. FDR-adjusted placebo p) is not significant
+    assert verdict(0.041, 0.019, 0.054, 0.10) == "SIGNIFICANT_EFFECT"
+    assert verdict(0.041, 0.019, 0.054, 0.10, p_value=0.61) == "INFORMATIVE_NULL"
+    assert verdict(0.001, 0.050, 0.140, 0.10, p_value=0.01) == "SIGNIFICANT_EFFECT"
+
+
+def test_forbes_rigobon_interpretation_follows_fdr():
+    rng = np.random.default_rng(11)
+    idx = pd.bdate_range("2010-01-04", periods=700)
+    returns = pd.DataFrame(rng.normal(0, 0.01, size=(700, 4)), index=idx, columns=list("ABCD"))
+    pairs = [("A", "B"), ("A", "C"), ("A", "D"), ("B", "C"), ("B", "D"), ("C", "D")]
+    out = ForbesRigobonEngine(ContagionConfig(event_date=str(idx[350].date()), placebo_replications=199)).run(returns, pairs)
+    expected = np.where(out["FDR_Reject_contagion_5pct"], "contagion", "interdependence_or_none")
+    assert (out["Interpretation"].to_numpy() == expected).all()
+    assert out["Raw_p_below_5pct_uncorrected"].eq(out["Contagion_Placebo_p"] < 0.05).all()
+
+
+def test_dcc_path_plots_requested_core_pair(tmp_path, monkeypatch):
+    from mh370_study import figures
+
+    rng = np.random.default_rng(12)
+    idx = pd.bdate_range("2012-01-02", periods=400)
+    residuals = pd.DataFrame(rng.normal(size=(400, 3)), index=idx, columns=["X", "C1", "C2"])
+    seen = []
+    original = figures.DataAligner.pair_align
+
+    def spy(a, b, mode="contemporaneous", lag_first=True):
+        seen.append((a.name, b.name))
+        return original(a, b, mode=mode, lag_first=lag_first)
+
+    monkeypatch.setattr(figures.DataAligner, "pair_align", staticmethod(spy))
+    figures.dcc_path(residuals, tmp_path / "fig.png", str(idx[250].date()), pairs=[("MISSING", "C1"), ("C1", "C2")])
+    assert seen == [("C1", "C2")]
+    assert (tmp_path / "fig.png").exists()
+
+
 def test_truncated_post_window_is_flagged():
     idx = pd.bdate_range("2012-01-02", periods=330)
     rng = np.random.default_rng(1)

@@ -238,7 +238,7 @@ class Study:
 
         # ---- 第 8、9 章 / Chapters 8-9
         t0 = time.time()
-        power = self.save("table8_1_power_mde", build_power_table(self.tables, resid, cfg.event_date, rule))
+        power = self.save("table8_1_power_mde", build_power_table(self.tables, resid, cfg.event_date, rule, confounding_dates=conf))
         self.save("table9_1_headline_results", build_headline(self.tables))
         self.step("第8-9章 功效与汇总", "Ch.8-9 power and summary", t0)
 
@@ -248,7 +248,7 @@ class Study:
         jobs = [
             ("figure3_1_data_coverage_heatmap", lambda p: figures.coverage_heatmap(P.companies, p)),
             ("figure4_1_event_time_caar", lambda p: figures.caar_paths(caar, caar_g, p)),
-            ("figure5_1_core_pair_dcc_path", lambda p: figures.dcc_path(resid, p, cfg.event_date, alignment_for=rule)),
+            ("figure5_1_core_pair_dcc_path", lambda p: figures.dcc_path(resid, p, cfg.event_date, alignment_for=rule, pairs=core)),
             ("figure7_1_garch_var_boundary", lambda p: figures.var_boundary(assets, p, garch)),
             ("figure7_2_multilevel_var_coverage", lambda p: figures.var_coverage(tb, p)),
             ("figure8_1_power_mde_forest", lambda p: figures.power_forest(power, p)),

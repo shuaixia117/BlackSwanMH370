@@ -249,7 +249,7 @@ $$\rho^*_{post} = \frac{\rho_{post}}{\sqrt{1 + \delta\,(1-\rho_{post}^2)}},\qqua
 
 - Inference: a one-sided placebo test, with the alternative that the adjusted correlation rises (contagion): $p = (\#\{\Delta^{*,placebo} \ge \Delta^*\} + 1)/(n+1)$, requiring at least 30 valid placebos. Pseudo-centres must lie outside $e \pm (w+5)$, and their windows may not overlap the true windows or cover MH17 ±5.
 - Windows: $w = 40$ and $w = 60$ are confirmatory. The $w = 90$ window spans MH17 and is reported separately as the Malaysia Airlines disaster cluster (Table 5-4).
-- Multiple testing: BH-FDR within each window.
+- Multiple testing: BH-FDR within each window. The table's `Interpretation` column follows the FDR decision (a pair is labelled contagion only if FDR rejects); an uncorrected p < 0.05 is recorded separately in `Raw_p_below_5pct_uncorrected`, for reference only.
 
 ---
 
@@ -268,12 +268,13 @@ $$\text{MDE} = (z_{0.975} + z_{0.80})\cdot SE \approx 2.80\cdot SE.$$
 | Size moderation (logAVR) | HC3 SE | 0.10 |
 | Within-channel size contrast | Pooled two-sample SE, with t quantiles in place of z | 3% |
 | Aggregate logAVR | $s/\sqrt N$ | 0.10 |
-| DCC shift | SD of placebo $\Delta$ ($L = 60$) | 0.10 |
+| Volatility DiD (logAVR$_{120}$, treated minus control) | Pooled two-sample SE, with t quantiles in place of z | 0.10 |
+| DCC shift | SD of placebo $\Delta$; windows and placebo rules as for the Section 6.2 long window (pre $[-60,-1]$, post $[0,+60]$, excluding event ±60 and MH17 ±5) | 0.10 |
 
 **Effective sample size.** $N_{eff} = N / (1 + (N-1)\bar r)$.
 
 **Verdict rule.**
-1. If $|\text{observed}|/SE \ge 1.96$, the verdict is a significant effect (SIGNIFICANT_EFFECT).
+1. If the observed effect is significant, the verdict is a significant effect (SIGNIFICANT_EFFECT). Significance is normally $|\text{observed}|/SE \ge 1.96$; where the main text has a primary-inference p-value, that p-value decides instead (DCC shift: the Chapter 5 FDR-adjusted placebo p of the pair's long window; volatility DiD: the permutation p), so the Chapter 8 verdict agrees with the main-text conclusion.
 2. Otherwise, if MDE ≤ the plausible effect, it is an informative null (INFORMATIVE_NULL).
 3. Otherwise it is underpowered (UNDERPOWERED).
 

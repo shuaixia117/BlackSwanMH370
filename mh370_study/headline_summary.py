@@ -36,14 +36,15 @@ def build_headline(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
         clean = fr[fr["Window"].astype(str).isin(["w40", "w60"]) & fr["Model_Status"].astype(str).str.startswith("OK")]
         rej = int(clean["FDR_Reject_contagion_5pct"].sum())
         rows.append({"result": "Contagion (Forbes-Rigobon, MH17-free windows <=+60)", "estimate": round(float(clean["diff_FRadj"].mean()), 4) if len(clean) else np.nan,
-                     "primary_inference": f"FDR-reject contagion {rej}/{len(clean)} (w90 spanning MH17 reported separately)", "MDE_80pct": round(_mde(power, "dcc_shift"), 4),
+                     # FR 检验无对应 MDE；DCC 变化的 MDE 见表 8-1，不在此处混用 / No MDE exists for the FR test; the DCC-shift MDE lives in Table 8-1
+                     "primary_inference": f"FDR-reject contagion {rej}/{len(clean)} (w90 spanning MH17 reported separately); DCC-shift MDE in Table 8-1", "MDE_80pct": np.nan,
                      "verdict": f"{rej}/{len(clean)} pair-windows show contagion after FDR" if rej else "no contagion in MH17-free windows; interdependence, not contagion"})
 
     # 3. 持续特质波动 / persistent idiosyncratic volatility
     if not did.empty:
         r = did[did["outcome"] == "idiosyncratic_logAVR_DiD"]
         if len(r):
-            est, pp, nt, mde = float(r["DiD_treated_minus_control"].iloc[0]), float(r["perm_p"].iloc[0]), int(r["n_treated"].iloc[0]), _mde(power, "logAVR")
+            est, pp, nt, mde = float(r["DiD_treated_minus_control"].iloc[0]), float(r["perm_p"].iloc[0]), int(r["n_treated"].iloc[0]), _mde(power, "volatility_DiD")
             v = "MH370-specific idiosyncratic volatility amplification" if pp < 0.05 and est > 0 else ("treated volatility fell relative to control" if pp < 0.05 else "no MH370-specific amplification after differencing the 2013-14 regime")
             rows.append({"result": "Persistent idiosyncratic volatility (DiD: treated vs control)", "estimate": round(est, 4), "primary_inference": f"perm p={pp:.3f}; treated n={nt} (MDE={mde:.3f})", "MDE_80pct": round(mde, 4), "verdict": v})
 

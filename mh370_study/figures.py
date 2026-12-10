@@ -159,16 +159,17 @@ def var_coverage(table_b: pd.DataFrame, out_png: Path) -> None:
 
 def power_forest(power: pd.DataFrame, out_png: Path) -> None:
     """图 8-1：MDE 与合理效应量对照 / Figure 8-1: MDE versus plausible effect sizes."""
-    data = power.dropna(subset=["MDE_80pct", "plausible"]).head(12)
+    data = power.dropna(subset=["MDE_80pct", "plausible"]).reset_index(drop=True)
     if data.empty:
         return
     y = np.arange(len(data))
-    plt.figure(figsize=(10, 6))
+    plt.figure(figsize=(10, max(6, 0.4 * len(data) + 1.5)))
     for i, (m, p) in enumerate(zip(data["MDE_80pct"], data["plausible"])):
         plt.plot([min(m, p), max(m, p)], [i, i], color="gray", linewidth=0.8, zorder=1)
     plt.scatter(data["MDE_80pct"], y, color="firebrick", zorder=3, label="MDE@80%")
     plt.scatter(data["plausible"], y, color="steelblue", marker="s", zorder=3, label="Plausible effect")
-    plt.yticks(y, [str(t)[:34] for t in data["target"]], fontsize=7)
+    labels = [f"{t} [{e}]" if str(t).startswith("aggregate_CAR") else str(t) for t, e in zip(data["target"], data["estimator"])]
+    plt.yticks(y, [lab[:48] for lab in labels], fontsize=7)
     plt.xlabel("Effect size")
     plt.title("Detectability: MDE@80% vs plausible effect")
     plt.legend()
@@ -177,15 +178,24 @@ def power_forest(power: pd.DataFrame, out_png: Path) -> None:
     plt.close()
 
 
-def dcc_path(residuals: pd.DataFrame, out_png: Path, event_date: str, pair: tuple[str, str] | None = None, alignment_for=None) -> None:
-    """图 5-1：核心资产对的 DCC 条件相关路径（默认取第一个可拟合的资产对）。
-    Figure 5-1: DCC conditional-correlation path of a core pair (first fittable pair by default).
+def dcc_path(residuals: pd.DataFrame, out_png: Path, event_date: str, pair: tuple[str, str] | None = None, alignment_for=None, pairs: list[tuple[str, str]] | None = None) -> None:
+    """图 5-1：核心资产对的 DCC 条件相关路径。
+    Figure 5-1: DCC conditional-correlation path of a core pair.
+
+    依次尝试 pair、pairs（核心资产对列表），取第一个可拟合的；两者都未给出时才退回全部组合。
+    Tries `pair`, then `pairs` (the core-pair list) in order and plots the first fittable one;
+    falls back to all combinations only when neither is given.
     """
     if residuals.shape[1] < 2:
         return
     dcc = DccFdrEngine(DccConfig(event_date=event_date))
     rule = alignment_for or (lambda a, b: "overlap2")
-    candidates = [pair] if pair else list(combinations(residuals.columns, 2))
+    if pair:
+        candidates = [pair]
+    elif pairs:
+        candidates = [p for p in pairs if p[0] in residuals.columns and p[1] in residuals.columns]
+    else:
+        candidates = list(combinations(residuals.columns, 2))
     for p in candidates:
         try:
             aligned = DataAligner.pair_align(residuals[p[0]], residuals[p[1]], mode=rule(p[0], p[1]))
@@ -197,7 +207,8 @@ def dcc_path(residuals: pd.DataFrame, out_png: Path, event_date: str, pair: tupl
         plt.figure(figsize=(11, 5))
         plt.plot(aligned.index, rho, label=f"{p[0]}-{p[1]} DCC correlation", linewidth=1.0)
         plt.axvline(pd.Timestamp(event_date), color="red", linestyle="--", label="MH370 event")
-        plt.title("Pairwise DCC conditional correlation")
+        plt.axvline(pd.Timestamp(MH17_DATE), color="black", linestyle=":", label="MH17 (confounding)")
+        plt.title(f"Pairwise DCC conditional correlation: {p[0]} - {p[1]} ({rule(p[0], p[1])})")
         plt.xlabel("Date")
         plt.ylabel("Conditional correlation")
         plt.legend()

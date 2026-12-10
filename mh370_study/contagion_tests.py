@@ -334,7 +334,7 @@ class ForbesRigobonEngine:
                         raise ValueError(f"window {label} too short")
                     pp, draws = self._placebo_p(x, y, ec, window, st["diff_FRadj"], conf)
                     rows.append({"Pair": f"{left}|{right}", "Window": label, "Alignment_Mode": mode, "N": len(aligned), **st, "Contagion_Placebo_p": pp, "Placebo_N_draws": draws,
-                                 "Interpretation": "contagion" if np.isfinite(pp) and pp < 0.05 else "interdependence_or_none", "Model_Status": "OK"})
+                                 "Raw_p_below_5pct_uncorrected": bool(np.isfinite(pp) and pp < 0.05), "Model_Status": "OK"})
             except Exception as exc:
                 rows.append({"Pair": f"{left}|{right}", "Window": "all", "Model_Status": f"FR_FAILED: {exc}"})
         out = pd.DataFrame(rows)
@@ -343,4 +343,8 @@ class ForbesRigobonEngine:
             for _w, idx in out.groupby("Window").groups.items():
                 out.loc[idx, "FDR_Adjusted_p"] = bh_fdr(out.loc[idx, "Contagion_Placebo_p"].to_numpy(dtype=float))
             out["FDR_Reject_contagion_5pct"] = out["FDR_Adjusted_p"] <= self.config.fdr_alpha
+            # 判读以窗口内 BH-FDR 结果为准（与正文结论一致）/ Interpretation follows the within-window BH-FDR decision
+            ok = out["Model_Status"].astype(str).eq("OK")
+            out["Interpretation"] = np.where(out["FDR_Reject_contagion_5pct"], "contagion", "interdependence_or_none")
+            out.loc[~ok, "Interpretation"] = np.nan
         return out
