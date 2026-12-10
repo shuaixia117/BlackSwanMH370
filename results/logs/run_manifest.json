@@ -15,16 +15,16 @@
   ],
   "random_seed": 3702014,
   "timings_seconds": {
-    "Ch.3 data diagnostics": 1.1,
-    "Ch.4 event study": 2.1,
-    "Ch.6 volatility": 1.4,
-    "Ch.7 GARCH-VaR": 199.4,
-    "Ch.5 contagion tests": 6.1,
-    "Robustness checks": 3.3,
-    "Table 4-4 multi-factor": 4.5,
+    "Ch.3 data diagnostics": 1.0,
+    "Ch.4 event study": 1.7,
+    "Ch.6 volatility": 1.1,
+    "Ch.7 GARCH-VaR": 196.1,
+    "Ch.5 contagion tests": 5.8,
+    "Robustness checks": 3.0,
+    "Table 4-4 multi-factor": 3.6,
     "Ch.8-9 power and summary": 0.3,
-    "Figures": 2.5
+    "Figures": 2.2
   },
-  "elapsed_seconds": 220.7,
-  "command": "/home/user/BlackSwanMH370/mh370_study/run_all.py"
+  "elapsed_seconds": 214.9,
+  "command": "/tmp/claude-0/s/591481307400/scratchpad/venv/bin/python -W ignore -m mh370_study.run_all"
 }

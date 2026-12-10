@@ -66,7 +66,7 @@ Daily returns are fat-tailed (median kurtosis 7.3), and 58 of 75 firms reject no
 - Firm-level FDR rejections are zero in every window.
 - The exposure-gradient slope is 0.007 (p=0.73); size contrasts and channel effects are insignificant.
 - With the alternative estimation windows, the CAR over the extended window [−5,+40] is −3.0% and −2.7% (Table 4-3), the same direction as the main result; these are over a longer window than [−5,+30], so they are not directly comparable with −2.37%.
-- FF3/FF5 USD excess-return models give long-window CAARs of −2.08% and −1.55% (ADJ-BMP p=0.31 and 0.45) with zero FDR rejections, so the conclusion does not depend on the normal-return model.
+- FF3/FF5 USD excess-return models give long-window CAARs of −2.55% and −1.79% (ADJ-BMP p=0.24 and 0.38) with zero FDR rejections, so the conclusion does not depend on the normal-return model.
 
 ### Ch.5 Contagion
 
