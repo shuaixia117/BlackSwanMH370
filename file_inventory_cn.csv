@@ -4,6 +4,7 @@ CONSISTENCY_AUDIT_cn.md,根目录,一致性核验报告（中文）
 CONSISTENCY_AUDIT_en.md,根目录,一致性核验报告（英文）
 METHODS_cn.md,根目录,方法与模型说明（中文）
 METHODS_en.md,根目录,方法与模型说明（英文）
+README.md,根目录,仓库首页（中英双语摘要，链接到 README_cn / README_en）
 README_cn.md,根目录,项目说明（中文）
 README_en.md,根目录,项目说明（英文）
 data/factors/french/Asia_Pacific_FF3_daily_decimal.csv,数据,Kenneth French Asia Pacific 区域 FF3 日度因子（小数）
